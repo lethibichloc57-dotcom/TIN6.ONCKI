@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ôn Tập Tin Học 6 – Cuối Học Kì I | THCS Đề Thám</title>
+  <meta name="description" content="Hệ thống ôn tập trực tuyến môn Tin học lớp 6 Cuối Học kì I (Năm học 2026-2027) - Trường THCS Đề Thám: Lý thuyết Infographic tự luyện, Bài tập đề cương, Thực hành mô phỏng và Đề thi thử đa dạng." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 52px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 52%, #4f46e5 100%);
+      color: #fff;
+      padding: 20px 16px 24px;
+      box-shadow: 0 6px 24px rgba(2, 132, 199, 0.24);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .brand h1 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+    .stats-pill {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-width: 110px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 18px; font-weight: 800; display: block; }
+    .stat-box .lbl { font-size: 11px; opacity: 0.9; }
+
+    /* Main Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .main-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-btn {
+      flex: 1;
+      min-width: 170px;
+      border: 1.5px solid transparent;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    /* Container */
+    .container { max-width: 1120px; margin: 22px auto 0; padding: 0 16px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-purple { background: var(--accent-soft); color: var(--accent); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+
+    /* Sub-tabs */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .sub-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sub-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .sub-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { filter: brightness(0.92); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
+    .btn-soft:hover { background: #bae6fd; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+    /* Grids & Infographic Boxes */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .info-box.teal { border-left-color: var(--teal); background: #f8fffe; }
+    .info-box.purple { border-left-color: var(--accent); background: #fafaff; }
+    .info-box.amber { border-left-color: var(--warning); background: #fffdf7; }
+    .info-box.danger { border-left-color: var(--danger); background: #fffafa; }
+    .info-box h4 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .info-box ul { padding-left: 18px; font-size: 13.8px; color: var(--text-muted); }
+    .info-box li { margin-bottom: 4px; }
+    .code-chip {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .motto-banner {
+      margin-top: 12px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #eff6ff, #f0fdfa);
+      border: 1px solid #bae6fd;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+
+    /* 5 Safety Rules Strip */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .rule-pill {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .rule-pill .step {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .rule-pill h5 { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .rule-pill p { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Interactive Tools & Simulators */
+    .sim-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+    .field input, .field textarea, .field select {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--primary); }
+    .meter-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .meter-fill { height: 100%; width: 0%; transition: all 0.3s ease; border-radius: 999px; }
+
+    /* Browser / Search Mockup */
+    .browser-mock {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-top: 12px;
+    }
+    .browser-top {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .url-bar {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: ui-monospace, monospace;
+    }
+    .browser-body { padding: 16px; }
+    .search-result-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .search-result-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .search-result-item .sr-url { font-size: 12px; color: var(--success); font-weight: 600; }
+    .search-result-item .sr-title { font-size: 15px; font-weight: 700; color: #1d4ed8; margin: 2px 0; }
+    .search-result-item .sr-desc { font-size: 13px; color: var(--text-muted); }
+
+    /* 3D Flashcards */
+    .flashcard-stage { perspective: 1000px; max-width: 580px; margin: 0 auto 14px; }
+    .flashcard {
+      width: 100%;
+      min-height: 225px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .fc-front { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; }
+    .fc-back { background: #fff; border: 2px solid var(--primary); color: var(--text); transform: rotateY(180deg); }
+    .fc-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.88; margin-bottom: 10px; font-weight: 700; }
+    .fc-q { font-size: 18.5px; font-weight: 800; line-height: 1.4; }
+    .fc-a { font-size: 15.5px; line-height: 1.55; }
+    .fc-controls { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--success); background: #f8fffb; }
+    .q-card.wrong { border-color: var(--danger); background: #fff9f9; }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .q-num {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.15s;
+      line-height: 1.45;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected { border-color: var(--primary); background: #bae6fd; font-weight: 700; }
+    .opt-btn.is-correct { border-color: var(--success); background: var(--success-soft); color: #065f46; font-weight: 700; }
+    .opt-btn.is-wrong { border-color: var(--danger); background: var(--danger-soft); color: #991b1b; font-weight: 700; }
+    .opt-letter {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* True/False Table */
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    .tf-table th, .tf-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    .tf-table th { background: var(--surface-soft); font-weight: 700; }
+    .tf-table td.center, .tf-table th.center { text-align: center; width: 76px; }
+    .tf-choice {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .tf-choice.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tf-choice.is-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .tf-choice.is-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .ans-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .ans-input {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      min-width: 210px;
+      outline: none;
+    }
+    .ans-input:focus { border-color: var(--primary); }
+
+    .explain-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border-left: 3.5px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--text);
+      display: none;
+    }
+    .explain-box.show { display: block; }
+
+    /* Exam Section */
+    .exam-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .mode-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .mode-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .mode-card h3 { font-size: 17px; margin: 8px 0 6px; }
+    .mode-card p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+    .exam-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 30;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    }
+    .timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+    .timer-pill.urgent { background: var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.72; } }
+
+    .q-palette { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pal-dot {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pal-dot.done { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pal-dot.res-ok { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-dot.res-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .score-banner {
+      background: linear-gradient(135deg, #0c4a6e, #0284c7);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .big-score { font-size: 48px; font-weight: 900; line-height: 1; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+    .history-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .history-table th, .history-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    .history-table th { background: var(--surface-soft); font-weight: 700; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 16px 14px 18px; }
+      .nav-btn { min-width: 140px; font-size: 13px; padding: 9px 12px; }
+      .card { padding: 15px; }
+      .exam-bar { top: 56px; padding: 10px 12px; }
+      .tf-table th, .tf-table td { padding: 8px 6px; font-size: 13px; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">UBND PHƯỜNG AN KHÊ • TRƯỜNG THCS ĐỀ THÁM • 2026 – 2027</span>
+        <h1>Ôn Tập Trực Tuyến Tin Học Lớp 6 – Cuối Học Kì I</h1>
+        <p>Infographic Lý thuyết (Bài 5–9) • 100% Đề cương & Thực hành mô phỏng • Đề thi thử đa dạng</p>
+      </div>
+      <div class="stats-pill">
+        <div class="stat-box">
+          <span class="num" id="hdr-practice-done">0/37</span>
+          <span class="lbl">Bài tập đã luyện</span>
+        </div>
+        <div class="stat-box">
+          <span class="num" id="hdr-exams-taken">0</span>
+          <span class="lbl">Đề thi đã làm</span>
+        </div>
+        <div class="stat-box">
+          <span class="num" id="hdr-best-score">--</span>
+          <span class="lbl">Điểm cao nhất</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="nav-wrap">
+    <div class="main-nav">
+      <button class="nav-btn active" onclick="switchMainTab('theory', this)">1. Lý thuyết tự luyện</button>
+      <button class="nav-btn" onclick="switchMainTab('practice', this)">2. Bài tập & Thực hành</button>
+      <button class="nav-btn" onclick="switchMainTab('exam', this)">3. Đề thi thử (Đa dạng đề)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: LÝ THUYẾT TỰ LUYỆN ==================== -->
+    <section id="sec-theory" class="section active">
+      <div class="sub-tabs">
+        <button class="sub-btn active" onclick="switchTheorySub('infographic', this)">Infographic 5 Bài (Bài 5–9)</button>
+        <button class="sub-btn" onclick="switchTheorySub('tools', this)">Kiểm tra Email & Mật khẩu</button>
+        <button class="sub-btn" onclick="switchTheorySub('flashcards', this)">Thẻ ghi nhớ lật 3D</button>
+        <button class="sub-btn" onclick="switchTheorySub('miniquiz', this)">Kiểm tra nhanh lý thuyết</button>
+      </div>
+
+      <!-- 1.1 Infographic 5 Bài -->
+      <div id="th-infographic" class="theory-sub">
+        <!-- Bài 5 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bài 5: Internet – Mạng máy tính toàn cầu</h2>
+            <span class="badge badge-blue">Khái niệm • Đặc điểm • Lợi ích</span>
+          </div>
+          <div class="grid-3">
+            <div class="info-box">
+              <h4>1. Internet là gì?</h4>
+              <ul>
+                <li>Là mạng liên kết các <b>mạng máy tính</b> trên phạm vi <b>toàn thế giới</b>.</li>
+                <li>Để kết nối cần đăng kí với <b>nhà cung cấp dịch vụ Internet (ISP)</b>.</li>
+                <li>Các dịch vụ phổ biến: <b>WWW</b>, <b>Tìm kiếm</b>, <b>Thư điện tử</b>, <b>Lưu trữ dữ liệu</b>, <b>Trao đổi thông tin</b>.</li>
+              </ul>
+            </div>
+            <div class="info-box teal">
+              <h4>2. Bốn đặc điểm chính</h4>
+              <ul>
+                <li><b>Tính toàn cầu:</b> Kết nối phạm vi toàn thế giới.</li>
+                <li><b>Tính tương tác:</b> Trao đổi thông tin hai chiều.</li>
+                <li><b>Tính dễ tiếp cận:</b> Dễ tìm kiếm, lưu trữ, chia sẻ.</li>
+                <li><b>Tính không chủ sở hữu:</b> Không thuộc quyền sở hữu của bất kì cá nhân hay tổ chức duy nhất nào.</li>
+                <li><i>Đặc điểm khác:</i> Tính cập nhật, lưu trữ, đa dạng, ẩn danh.</li>
+              </ul>
+            </div>
+            <div class="info-box purple">
+              <h4>3. Lợi ích của Internet</h4>
+              <ul>
+                <li>Trao đổi thông tin nhanh chóng, hiệu quả.</li>
+                <li>Học tập trực tuyến, tìm kiếm tài liệu phong phú.</li>
+                <li>Làm việc trực tuyến, cung cấp tiện ích đời sống.</li>
+                <li>Giải trí lành mạnh (nghe nhạc, xem phim, đọc báo...).</li>
+                <li><b>Lưu ý:</b> Không nên sử dụng Internet liên tục nhiều giờ.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bài 6 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bài 6: Mạng thông tin toàn cầu (World Wide Web – WWW)</h2>
+            <span class="badge badge-teal">Tổ chức • Truy cập • Khai thác</span>
+          </div>
+          <div class="grid-3">
+            <div class="info-box teal">
+              <h4>1. Tổ chức thông tin</h4>
+              <ul>
+                <li><b>Trang web:</b> Trang thông tin trên Internet truy cập qua một địa chỉ duy nhất (URL).</li>
+                <li><b>Siêu văn bản (Hypertext):</b> Văn bản tích hợp nhiều dạng dữ liệu (chữ, ảnh, âm thanh, video) và chứa <b>siêu liên kết</b>.</li>
+                <li><b>Website:</b> Tập hợp các trang web liên quan tổ chức dưới một địa chỉ chung (mở ra đầu tiên là <b>Trang chủ / Homepage</b>).</li>
+                <li><b>WWW:</b> Hệ thống các website trên Internet.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>2. Trình duyệt web (Web Browser)</h4>
+              <ul>
+                <li>Phần mềm giúp truy cập và xem các trang web trên Internet.</li>
+                <li><b>Ví dụ trình duyệt:</b> <span class="code-chip">Google Chrome</span> <span class="code-chip">Cốc Cốc</span> <span class="code-chip">Microsoft Edge</span> <span class="code-chip">Mozilla Firefox</span> <span class="code-chip">Safari</span>.</li>
+                <li><i>Tránh nhầm:</i> Word/Excel (văn phòng) hay Unikey (bộ gõ) <b>không phải</b> trình duyệt web!</li>
+              </ul>
+            </div>
+            <div class="info-box purple">
+              <h4>3. Thao tác & Khai thác</h4>
+              <ul>
+                <li><b>3 bước truy cập:</b> Mở trình duyệt → Nhập địa chỉ web vào ô địa chỉ → Nhấn <b>Enter</b>.</li>
+                <li>Nháy chuột vào <b>liên kết</b> để chuyển sang trang web khác.</li>
+                <li>Dùng <b>Bookmarks (Đánh dấu)</b> để lưu địa chỉ trang web yêu thích, truy cập nhanh lần sau.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="motto-banner">Ghi nhớ: WWW giúp tổ chức thông tin; Trình duyệt web giúp truy cập; Siêu liên kết giúp khai thác và kết nối giữa các trang web.</div>
+        </div>
+
+        <!-- Bài 7 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bài 7: Tìm kiếm thông tin trên Internet</h2>
+            <span class="badge badge-purple">Máy tìm kiếm • Từ khóa</span>
+          </div>
+          <div class="grid-2">
+            <div class="info-box purple">
+              <h4>1. Máy tìm kiếm & 4 bước thực hiện</h4>
+              <ul>
+                <li><b>Máy tìm kiếm:</b> Website đặc biệt giúp tìm kiếm thông tin trên Internet.</li>
+                <li><b>Ví dụ:</b> <span class="code-chip">www.google.com</span> <span class="code-chip">www.bing.com</span> <span class="code-chip">www.yahoo.com</span> <span class="code-chip">www.coccoc.com</span>.</li>
+                <li><b>4 bước:</b> (1) Truy cập máy tìm kiếm → (2) Nhập từ khóa vào ô tìm kiếm → (3) Nhấn <b>Enter</b> → (4) Xem danh sách kết quả và chọn liên kết phù hợp.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>2. Kỹ thuật chọn Từ khóa hiệu quả</h4>
+              <ul>
+                <li><b>Từ khóa:</b> Từ hoặc cụm từ ngắn gọn, cụ thể, sát với nội dung cần tìm (tránh viết dài như một bức thư hoặc quá chung chung).</li>
+                <li><b>Tìm chính xác cụm từ:</b> Đặt cụm từ trong cặp dấu ngoặc kép <span class="code-chip">"..."</span>. Ví dụ: <span class="code-chip">"lịch sử trường THCS Đề Thám"</span>.</li>
+                <li><b>Kết quả tìm kiếm:</b> Gồm tiêu đề trang, đoạn trích ngắn và địa chỉ liên kết. Luôn kiểm chứng, so sánh nhiều nguồn.</li>
+                <li>Muốn tìm ảnh chọn tab <b>Hình ảnh</b>, tìm video chọn tab <b>Video</b>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bài 8 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bài 8: Thư điện tử (Email / E-mail)</h2>
+            <span class="badge badge-amber">Địa chỉ • Ưu – Nhược điểm • Quy trình</span>
+          </div>
+          <div class="grid-2">
+            <div class="info-box amber">
+              <h4>1. Cấu trúc địa chỉ & Nhà cung cấp</h4>
+              <ul>
+                <li><b>Cấu trúc chuẩn:</b> <span class="code-chip">&lt;Tên đăng nhập&gt;@&lt;Tên miền máy chủ&gt;</span></li>
+                <li><b>Quy tắc hợp lệ:</b> Có duy nhất 1 kí tự <b>@</b>, <b>không có dấu cách</b>, không dấu tiếng Việt, có tên miền sau @.</li>
+                <li>Ví dụ đúng: <span class="code-chip">nguyenvanan.lop6a@gmail.com</span></li>
+                <li>Nhà cung cấp phổ biến: <b>Google (Gmail), Yahoo, Microsoft (Outlook)</b>.</li>
+                <li><b>Quy trình 6 bước:</b> Đăng kí → Đăng nhập → Xem thư → Soạn thư → Gửi thư → <b>Đăng xuất</b>.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>2. Ưu điểm & Nhược điểm</h4>
+              <ul>
+                <li><b>Ưu điểm:</b> Gửi/nhận gần như tức thời; gửi cùng lúc cho nhiều người; đính kèm tệp (văn bản, ảnh...); lưu trữ – tìm kiếm dễ; chi phí thấp.</li>
+                <li><b>Nhược điểm:</b> Cần có thiết bị kết nối Internet; nguy cơ nhận <b>thư rác (Spam)</b>, thư quảng cáo, <b>virus/mã độc</b>, thư lừa đảo giả mạo.</li>
+                <li><b>Không làm được:</b> Không gửi được vật thể thật (bó hoa, hộp quà bánh...) qua màn hình!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bài 9 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bài 9: An toàn thông tin trên Internet</h2>
+            <span class="badge badge-red">5 Tác hại • 5 Quy tắc • Chia sẻ văn minh</span>
+          </div>
+          <div class="grid-2">
+            <div class="info-box danger">
+              <h4>1. Năm tác hại & nguy cơ chính</h4>
+              <ul>
+                <li><b>Thông tin không lành mạnh:</b> Nội dung xấu độc ảnh hưởng nhận thức, hành vi.</li>
+                <li><b>Virus và phần mềm độc hại:</b> Gây hỏng dữ liệu, đánh cắp tài khoản.</li>
+                <li><b>Lừa đảo, dụ dỗ, đe dọa, bắt nạt:</b> Xâm phạm riêng tư, gây tổn thương.</li>
+                <li><b>Thông tin không chính xác (Fake News):</b> Tin giả, tin sai lệch.</li>
+                <li><b>Nghiện Internet:</b> Ảnh hưởng sức khỏe, học tập và cuộc sống.</li>
+              </ul>
+            </div>
+            <div class="info-box teal">
+              <h4>2. Bảo vệ tài khoản & Chia sẻ văn minh</h4>
+              <ul>
+                <li><b>Bảo vệ cá nhân:</b> Không công khai họ tên đầy đủ, ngày sinh, địa chỉ nhà, SĐT, CCCD/BHYT, mật khẩu.</li>
+                <li><b>Mật khẩu mạnh:</b> Kết hợp <b>chữ HOA + chữ thường + chữ số + kí tự đặc biệt</b> (VD: <span class="code-chip">Thcs@Detham#2026</span>).</li>
+                <li><b>Khi dùng máy công cộng:</b> Không lưu mật khẩu, luôn <b>đăng xuất</b> sau khi dùng.</li>
+                <li><b>Chia sẻ hợp pháp:</b> Hỏi ý kiến bạn trước khi đăng ảnh chung; tôn trọng bản quyền; không bình luận xúc phạm hay chia sẻ tin chưa kiểm chứng.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rule-grid">
+            <div class="rule-pill"><span class="step">QUY TẮC 1</span><h5>Giữ an toàn</h5><p>Bảo mật thông tin cá nhân và gia đình.</p></div>
+            <div class="rule-pill"><span class="step">QUY TẮC 2</span><h5>Không gặp gỡ</h5><p>Không gặp người quen qua mạng khi chưa được cha mẹ đồng ý.</p></div>
+            <div class="rule-pill"><span class="step">QUY TẮC 3</span><h5>Đừng chấp nhận</h5><p>Không mở thư, tệp đính kèm hay đường link lạ đáng ngờ.</p></div>
+            <div class="rule-pill"><span class="step">QUY TẮC 4</span><h5>Kiểm tra độ tin cậy</h5><p>Tìm hiểu, kiểm chứng thông tin trước khi tin hoặc chia sẻ.</p></div>
+            <div class="rule-pill"><span class="step">QUY TẮC 5</span><h5>Hãy nói ra</h5><p>Báo ngay cho cha mẹ, thầy cô khi bị đe dọa, bắt nạt hay nghi lừa đảo.</p></div>
+          </div>
+          <div class="motto-banner" style="background:linear-gradient(90deg,#fef2f2,#fffbeb); border-color:#fecaca; color:#991b1b; text-align:center;">
+            THÔNG ĐIỆP GHI NHỚ: DỪNG LẠI – SUY NGHĨ – KIỂM TRA – CHIA SẺ CÓ TRÁCH NHIỆM!
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Interactive Tools: Email & Password Checker -->
+      <div id="th-tools" class="theory-sub" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Kiểm tra Địa chỉ Email hợp lệ</h2>
+              <span class="badge badge-blue">Bài 8</span>
+            </div>
+            <div class="sim-box">
+              <div class="field">
+                <label for="tool-email">Nhập thử một địa chỉ Email bất kỳ:</label>
+                <input id="tool-email" type="text" placeholder="VD: nguyenvanan.lop6a@gmail.com" oninput="checkEmailTool()" />
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <button class="btn btn-outline btn-sm" onclick="fillEmail('nguyenvanan.lop6a@gmail.com')">Thử mẫu ĐÚNG</button>
+                <button class="btn btn-outline btn-sm" onclick="fillEmail('hocsinh thcs@gmail.com')">Lỗi dấu cách</button>
+                <button class="btn btn-outline btn-sm" onclick="fillEmail('lethimai#yahoo.com')">Thiếu @</button>
+                <button class="btn btn-outline btn-sm" onclick="fillEmail('tranthib@.com')">Thiếu tên máy chủ</button>
+              </div>
+              <div id="tool-email-out" style="font-size:13.8px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Đo độ mạnh Mật khẩu an toàn</h2>
+              <span class="badge badge-red">Bài 8 & Bài 9</span>
+            </div>
+            <div class="sim-box">
+              <div class="field">
+                <label for="tool-pwd">Nhập thử mật khẩu để kiểm tra tiêu chuẩn an toàn:</label>
+                <input id="tool-pwd" type="text" placeholder="VD: Thcs@Detham#2026" oninput="checkPwdTool()" />
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <button class="btn btn-outline btn-sm" onclick="fillPwd('12345678')">Thử: 12345678</button>
+                <button class="btn btn-outline btn-sm" onclick="fillPwd('ngaythangnamsinh')">Thử: ngaythangnamsinh</button>
+                <button class="btn btn-outline btn-sm" onclick="fillPwd('Thcs@Detham#2026')">Thử mẫu MẠNH</button>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="pwd-meter"></div></div>
+              <div id="tool-pwd-out" style="font-size:13.8px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 Flashcards 3D -->
+      <div id="th-flashcards" class="theory-sub" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Thẻ ghi nhớ lật 3D (Flashcards Tin học 6)</h2>
+            <span class="badge badge-purple" id="fc-counter">Thẻ 1 / 18</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">Bấm vào thẻ để lật xem câu trả lời ngắn gọn chuẩn đề cương.</p>
+          <div class="flashcard-stage">
+            <div class="flashcard" id="flashcard-el" onclick="this.classList.toggle('flipped')">
+              <div class="fc-face fc-front">
+                <div class="fc-tag" id="fc-cat">Bài 5</div>
+                <div class="fc-q" id="fc-q">Đang tải...</div>
+                <div style="font-size:12px; opacity:0.85; margin-top:14px;">👆 Bấm vào thẻ để lật</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-tag" style="color:var(--primary-dark);">Ghi nhớ trọng tâm</div>
+                <div class="fc-a" id="fc-a">Đang tải...</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn btn-outline" onclick="moveCard(-1)">← Thẻ trước</button>
+            <button class="btn btn-soft" onclick="document.getElementById('flashcard-el').classList.toggle('flipped')">Lật thẻ</button>
+            <button class="btn btn-outline" onclick="shuffleCards()">Trộn thẻ</button>
+            <button class="btn btn-primary" onclick="moveCard(1)">Thẻ sau →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 Kiểm tra nhanh lý thuyết -->
+      <div id="th-miniquiz" class="theory-sub" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Kiểm tra nhanh Lý thuyết (8 câu ngẫu nhiên)</h2>
+            <button class="btn btn-primary btn-sm" onclick="generateMiniQuiz()">↻ Tạo bộ 8 câu mới</button>
+          </div>
+          <div id="miniquiz-container"></div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+            <button class="btn btn-success" onclick="gradeMiniQuiz()">Chấm điểm kiểm tra nhanh</button>
+            <span id="miniquiz-score" style="font-weight:800; font-size:15px;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BÀI TẬP THAM KHẢO & THỰC HÀNH ==================== -->
+    <section id="sec-practice" class="section">
+      <div class="sub-tabs">
+        <button class="sub-btn active" onclick="switchPracticeSub('d1', this)">Dạng 1: Trắc nghiệm (24 câu)</button>
+        <button class="sub-btn" onclick="switchPracticeSub('d2', this)">Dạng 2: Đúng – Sai (11 bài • 44 ý)</button>
+        <button class="sub-btn" onclick="switchPracticeSub('th', this)">Thực hành mô phỏng (Tìm kiếm & Email)</button>
+      </div>
+
+      <!-- Dạng 1 -->
+      <div id="pr-d1" class="practice-sub">
+        <div class="card">
+          <div class="filter-bar">
+            <div>
+              <strong style="font-size:16px;">Dạng 1. Trắc nghiệm nhiều lựa chọn (Câu 1.1 – Câu 8.3)</strong>
+              <div style="font-size:13px; color:var(--text-muted);" id="d1-status">Lọc theo bài học hoặc làm trọn bộ 24 câu đề cương.</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-success btn-sm" onclick="gradeD1()">Chấm điểm Dạng 1</button>
+              <button class="btn btn-outline btn-sm" onclick="resetD1()">Làm lại</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-soft btn-sm" onclick="renderD1('all')">Tất cả (24)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD1('B5')">Bài 5 (6)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD1('B6')">Bài 6 (3)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD1('B7')">Bài 7 (3)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD1('B8')">Bài 8 (6)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD1('B9')">Bài 9 (6)</button>
+          </div>
+          <div id="d1-list"></div>
+        </div>
+      </div>
+
+      <!-- Dạng 2 -->
+      <div id="pr-d2" class="practice-sub" style="display:none;">
+        <div class="card">
+          <div class="filter-bar">
+            <div>
+              <strong style="font-size:16px;">Dạng 2. Trắc nghiệm Đúng – Sai (11 bài tập • 44 khẳng định)</strong>
+              <div style="font-size:13px; color:var(--text-muted);" id="d2-status">Chọn Đúng hoặc Sai cho từng ý a, b, c, d.</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-success btn-sm" onclick="gradeD2()">Chấm điểm Dạng 2</button>
+              <button class="btn btn-outline btn-sm" onclick="resetD2()">Làm lại</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-soft btn-sm" onclick="renderD2('all')">Tất cả (11 bài)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD2('B5')">Cụm 1 – Bài 5 (2 bài)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD2('B6')">Cụm 2 – Bài 6 (3 bài)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD2('B7')">Cụm 3 – Bài 7 (3 bài)</button>
+            <button class="btn btn-outline btn-sm" onclick="renderD2('B9')">Cụm 4 – Bài 9 (3 bài)</button>
+          </div>
+          <div id="d2-list"></div>
+        </div>
+      </div>
+
+      <!-- Phần Thực hành mô phỏng -->
+      <div id="pr-th" class="practice-sub" style="display:none;">
+        <!-- Câu 1 Thực hành: Tìm kiếm thông tin -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Thực hành Câu 1: Tìm kiếm thông tin trên Internet</h2>
+            <span class="badge badge-purple">Mô phỏng Google Search</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+            <b>Nhiệm vụ:</b> Chọn một yêu cầu bên dưới, nhập <b>từ khóa ngắn gọn, chính xác</b> (khuyến khích dùng dấu ngoặc kép <span class="code-chip">"..."</span> khi tìm cụm từ chính xác) rồi bấm <b>Tìm kiếm</b> và chọn liên kết đáng tin cậy nhất.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn btn-soft btn-sm" onclick="loadSearchTask(0)">Nhiệm vụ 1: Trường THCS Đề Thám</button>
+            <button class="btn btn-outline btn-sm" onclick="loadSearchTask(1)">Nhiệm vụ 2: Động Phong Nha</button>
+            <button class="btn btn-outline btn-sm" onclick="loadSearchTask(2)">Nhiệm vụ 3: Phòng chống sốt xuất huyết</button>
+          </div>
+          <div id="search-task-desc" style="padding:10px 14px; background:var(--accent-soft); border-radius:10px; font-size:14px; font-weight:600; color:#312e81;"></div>
+
+          <div class="browser-mock">
+            <div class="browser-top">
+              <span class="dot" style="background:#ef4444;"></span>
+              <span class="dot" style="background:#f59e0b;"></span>
+              <span class="dot" style="background:#10b981;"></span>
+              <div class="url-bar">https://www.google.com</div>
+            </div>
+            <div class="browser-body">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="sim-search-in" class="ans-input" style="flex:1; min-width:220px;" placeholder='Nhập từ khóa tìm kiếm (VD: "lịch sử trường THCS Đề Thám")...' onkeydown="if(event.key==='Enter') runSimSearch()" />
+                <button class="btn btn-primary" onclick="runSimSearch()">Tìm kiếm</button>
+              </div>
+              <div id="sim-search-feedback" style="margin-top:12px;"></div>
+              <div id="sim-search-results"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 2 Thực hành: Soạn & gửi thư Email -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Thực hành Câu 2: Soạn và gửi thư bằng Email</h2>
+            <span class="badge badge-teal">Mô phỏng Hộp thư điện tử</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">
+            <b>Nhiệm vụ:</b> Em hãy soạn một bức thư điện tử gửi cho giáo viên Tin học (địa chỉ: <span class="code-chip">gv.tinhoc@thcsdetham.edu.vn</span>) để nộp bài thực hành ôn tập cuối Học kì I, có đầy đủ: <b>Người nhận hợp lệ, Tiêu đề rõ ràng, Nội dung lịch sự và Đính kèm tệp</b>.
+          </p>
+          <div class="browser-mock">
+            <div class="browser-top">
+              <span class="dot" style="background:#ef4444;"></span>
+              <span class="dot" style="background:#f59e0b;"></span>
+              <span class="dot" style="background:#10b981;"></span>
+              <div class="url-bar">https://mail.google.com/compose</div>
+            </div>
+            <div class="browser-body">
+              <div class="field">
+                <label for="sim-to">Đến (To – Địa chỉ người nhận):</label>
+                <input id="sim-to" type="text" placeholder="gv.tinhoc@thcsdetham.edu.vn" />
+              </div>
+              <div class="field">
+                <label for="sim-subj">Chủ đề (Subject – Tiêu đề thư):</label>
+                <input id="sim-subj" type="text" placeholder="VD: Nộp bài thực hành Tin học 6 – Họ tên – Lớp 6A" />
+              </div>
+              <div class="field">
+                <label for="sim-body">Nội dung thư:</label>
+                <textarea id="sim-body" rows="4" placeholder="VD: Em chào thầy/cô ạ. Em tên là..., học sinh lớp 6... Em xin gửi thầy/cô bài thực hành ôn tập Tin học cuối kì I. Em cảm ơn thầy/cô ạ!"></textarea>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+                <label style="display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; cursor:pointer; background:var(--surface-soft); padding:8px 12px; border:1px solid var(--border); border-radius:10px;">
+                  <input type="checkbox" id="sim-attach" /> Đính kèm tệp: <span class="code-chip">BaiThucHanh_Tin6.docx</span>
+                </label>
+                <button class="btn btn-primary" onclick="sendSimEmail()">Gửi thư (Send)</button>
+                <button class="btn btn-outline btn-sm" onclick="fillSampleEmail()">Điền mẫu gợi ý</button>
+              </div>
+              <div id="sim-email-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ĐỀ THI THỬ ==================== -->
+    <section id="sec-exam" class="section">
+      <div id="exam-lobby">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Hệ thống sinh Đề thi thử Tin học 6 (Mỗi lần 1 đề khác nhau)</h2>
+            <span class="badge badge-green">Ngân hàng mở rộng + Đảo phương án</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:18px;">
+            Mỗi lượt thi mới sẽ tự động chọn ngẫu nhiên câu hỏi từ ngân hàng hơn 70 câu trắc nghiệm, cụm Đúng–Sai và tình huống thực tế (gồm toàn bộ đề cương + các biến thể mới), tự động đảo thứ tự câu và đáp án A/B/C/D để học sinh hiểu sâu bản chất thay vì học vẹt.
+          </p>
+
+          <div class="exam-mode-grid">
+            <div class="mode-card">
+              <div>
+                <span class="badge badge-blue">Khuyên dùng • Chuẩn HK1</span>
+                <h3>Đề Chuẩn Cuối Kì I (45 phút)</h3>
+                <p><b>Cấu trúc 10 điểm:</b> 12 câu Trắc nghiệm (3,0đ) + 3 câu Đúng–Sai / 12 ý (3,0đ) + 4 câu Tình huống & Thực hành tự chấm (4,0đ). Phủ đều cả 5 bài (Bài 5–9).</p>
+              </div>
+              <button class="btn btn-primary" onclick="startExam('standard')">Bắt đầu đề chuẩn 45 phút</button>
+            </div>
+
+            <div class="mode-card">
+              <div>
+                <span class="badge badge-amber">Ôn nhanh hàng ngày</span>
+                <h3>Đề Luyện Tốc Độ (20 phút)</h3>
+                <p><b>Cấu trúc 10 điểm:</b> 15 câu Trắc nghiệm nhanh (6,0đ) + 1 câu Đúng–Sai (2,0đ) + 2 câu Tình huống (2,0đ). Rèn phản xạ đọc kỹ đề tránh bẫy "KHÔNG PHẢI".</p>
+              </div>
+              <button class="btn btn-primary" onclick="startExam('fast')">Bắt đầu đề nhanh 20 phút</button>
+            </div>
+
+            <div class="mode-card">
+              <div>
+                <span class="badge badge-red">Trọng tâm Email & An toàn mạng</span>
+                <h3>Chuyên sâu Bài 8 & Bài 9 (25 phút)</h3>
+                <p><b>Cấu trúc 10 điểm:</b> Tập trung toàn diện vào cấu trúc Email, mật khẩu mạnh, phòng chống lừa đảo, 5 quy tắc an toàn và chia sẻ thông tin văn minh.</p>
+              </div>
+              <button class="btn btn-primary" onclick="startExam('safety')">Luyện chuyên sâu 25 phút</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lịch sử làm đề thi thử của bạn</h2>
+            <button class="btn btn-outline btn-sm" onclick="clearHistory()">Xóa lịch sử</button>
+          </div>
+          <div id="exam-history-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Active Exam Workspace -->
+      <div id="exam-workspace" style="display:none;">
+        <div class="exam-bar">
+          <div>
+            <div style="font-size:12px; opacity:0.8;" id="exam-meta-label">ĐỀ THI THỬ TIN HỌC 6</div>
+            <div style="font-weight:800; font-size:16px;" id="exam-code-label">Mã đề: --</div>
+          </div>
+          <div class="timer-pill" id="exam-timer">45:00</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" id="btn-submit-exam" onclick="submitExam()">Nộp bài & Chấm điểm</button>
+            <button class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.35); background:transparent;" onclick="exitExam()">Thoát về chọn đề</button>
+          </div>
+        </div>
+
+        <div id="exam-result-panel" style="display:none;"></div>
+
+        <div class="card">
+          <div style="font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">Bảng điều hướng câu hỏi:</div>
+          <div class="q-palette" id="exam-palette"></div>
+        </div>
+
+        <div id="exam-questions-container"></div>
+
+        <div style="text-align:center; margin: 20px 0;" id="exam-bottom-actions">
+          <button class="btn btn-success" style="padding:13px 28px; font-size:16px;" onclick="submitExam()">Nộp bài & Xem điểm chi tiết</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== STATE & UTILITIES ====================
+    const STORE_KEY = 'tin6_detham_hk1_v1';
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch(e) {}
+      return { completedIds: [], examHistory: [] };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(appState)); } catch(e) {}
+      updateHeaderStats();
+    }
+    function markCompleted(id) {
+      if (!appState.completedIds.includes(id)) {
+        appState.completedIds.push(id);
+        saveState();
+      }
+    }
+    function updateHeaderStats() {
+      document.getElementById('hdr-practice-done').textContent = `${appState.completedIds.length}/37`;
+      document.getElementById('hdr-exams-taken').textContent = appState.examHistory.length;
+      if (appState.examHistory.length) {
+        const best = Math.max(...appState.examHistory.map(h => h.score));
+        document.getElementById('hdr-best-score').textContent = best.toFixed(2);
+      } else {
+        document.getElementById('hdr-best-score').textContent = '--';
+      }
+    }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function toggleExp(id) { document.getElementById(id).classList.toggle('show'); }
+
+    // ==================== NAVIGATION ====================
+    function switchMainTab(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (name === 'exam') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function switchTheorySub(name, btn) {
+      document.querySelectorAll('.theory-sub').forEach(el => el.style.display = 'none');
+      document.getElementById('th-' + name).style.display = 'block';
+      btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function switchPracticeSub(name, btn) {
+      document.querySelectorAll('.practice-sub').forEach(el => el.style.display = 'none');
+      document.getElementById('pr-' + name).style.display = 'block';
+      btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ==================== TAB 1: INTERACTIVE TOOLS ====================
+    function fillEmail(val) {
+      document.getElementById('tool-email').value = val;
+      checkEmailTool();
+    }
+    function checkEmailTool() {
+      const v = document.getElementById('tool-email').value.trim();
+      const out = document.getElementById('tool-email-out');
+      if (!v) { out.innerHTML = '<span style="color:var(--text-muted)">Hãy nhập một địa chỉ email để kiểm tra.</span>'; return; }
+      const errs = [];
+      if (/\s/.test(v)) errs.push('Không được chứa dấu cách trống.');
+      if ((v.match(/@/g) || []).length !== 1) errs.push('Phải có duy nhất 1 kí tự phân cách "@".');
+      const parts = v.split('@');
+      if (parts.length === 2) {
+        if (!parts[0]) errs.push('Thiếu phần <Tên đăng nhập> trước kí tự @.');
+        if (!parts[1] || !/^[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(\.[a-zA-Z]{2,})?$/.test(parts[1])) {
+          errs.push('Phần <Tên miền nhà cung cấp> sau @ chưa hợp lệ (VD đúng: gmail.com, thcsdetham.edu.vn).');
+        }
+      }
+      if (/[^\x00-\x7F]/.test(v)) errs.push('Địa chỉ email không được gõ chữ tiếng Việt có dấu.');
+
+      if (!errs.length) {
+        out.innerHTML = `<div style="padding:10px 12px; border-radius:10px; background:var(--success-soft); color:#065f46;">
+          <b>✓ ĐỊA CHỈ EMAIL HỢP LỆ!</b><br/>
+          • Tên đăng nhập: <b>${parts[0]}</b><br/>
+          • Tên miền máy chủ: <b>${parts[1]}</b>
+        </div>`;
+      } else {
+        out.innerHTML = `<div style="padding:10px 12px; border-radius:10px; background:var(--danger-soft); color:#991b1b;">
+          <b>✗ ĐỊA CHỈ CHƯA HỢP LỆ:</b>
+          <ul style="padding-left:18px; margin-top:4px;">${errs.map(e => `<li>${e}</li>`).join('')}</ul>
+        </div>`;
+      }
+    }
+
+    function fillPwd(val) {
+      document.getElementById('tool-pwd').value = val;
+      checkPwdTool();
+    }
+    function checkPwdTool() {
+      const p = document.getElementById('tool-pwd').value;
+      const meter = document.getElementById('pwd-meter');
+      const out = document.getElementById('tool-pwd-out');
+      if (!p) { meter.style.width = '0%'; out.innerHTML = '<span style="color:var(--text-muted)">Nhập mật khẩu để xem phân tích độ mạnh.</span>'; return; }
+      const checks = [
+        { ok: p.length >= 8, lbl: 'Đủ dài từ 8 kí tự trở lên' },
+        { ok: /[A-Z]/.test(p), lbl: 'Có chữ cái IN HOA (A–Z)' },
+        { ok: /[a-z]/.test(p), lbl: 'Có chữ cái thường (a–z)' },
+        { ok: /[0-9]/.test(p), lbl: 'Có chữ số (0–9)' },
+        { ok: /[^A-Za-z0-9]/.test(p), lbl: 'Có kí tự đặc biệt (@, #, !, $...)' }
+      ];
+      const score = checks.filter(c => c.ok).length;
+      const pct = score * 20;
+      const color = score <= 2 ? 'var(--danger)' : (score <= 4 ? 'var(--warning)' : 'var(--success)');
+      const label = score <= 2 ? 'YẾU (Rất dễ bị đoán!)' : (score <= 4 ? 'TRUNG BÌNH (Nên bổ sung thêm tiêu chí)' : 'MẠNH & AN TOÀN!');
+      meter.style.width = pct + '%';
+      meter.style.background = color;
+      out.innerHTML = `<div style="font-weight:800; color:${color}; margin-bottom:6px;">Đánh giá: ${label}</div>` +
+        checks.map(c => `<div style="color:${c.ok ? 'var(--success)' : 'var(--text-muted)'}">${c.ok ? '✓' : '○'} ${c.lbl}</div>`).join('');
+    }
+
+    // ==================== TAB 1: FLASHCARDS ====================
+    let flashcards = [
+      { cat: 'Bài 5 – Internet', q: 'Mạng Internet là gì?', a: 'Là mạng liên kết các <b>mạng máy tính</b> trên phạm vi <b>toàn thế giới</b>.' },
+      { cat: 'Bài 5 – Internet', q: 'Ai là người sở hữu mạng Internet toàn cầu?', a: 'Internet <b>không thuộc quyền sở hữu</b> của bất kì cá nhân hay tổ chức duy nhất nào.' },
+      { cat: 'Bài 5 – Internet', q: 'Kể tên 4 đặc điểm chính của mạng Internet?', a: '1. Tính toàn cầu<br/>2. Tính tương tác<br/>3. Tính dễ tiếp cận<br/>4. Tính không chủ sở hữu.' },
+      { cat: 'Bài 5 – Internet', q: 'Để kết nối Internet, người dùng cần đăng kí với ai?', a: 'Đăng kí với <b>nhà cung cấp dịch vụ Internet (ISP)</b> (VD: VNPT, Viettel, FPT...).' },
+      { cat: 'Bài 6 – WWW', q: 'Mạng thông tin toàn cầu viết tắt là gì?', a: '<b>WWW</b> (World Wide Web) — hệ thống các website trên Internet.' },
+      { cat: 'Bài 6 – WWW', q: 'Website và Trang chủ (Homepage) khác nhau thế nào?', a: '<b>Website</b> là tập hợp một hay nhiều trang web liên quan dưới một địa chỉ chung.<br/><b>Trang chủ</b> là trang web đầu tiên mở ra khi truy cập website.' },
+      { cat: 'Bài 6 – WWW', q: 'Siêu văn bản (Hypertext) là gì?', a: 'Là văn bản tích hợp nhiều dạng dữ liệu (văn bản, hình ảnh, âm thanh, video) và có chứa các <b>siêu liên kết</b> dẫn đến trang web khác.' },
+      { cat: 'Bài 6 – WWW', q: 'Kể tên các trình duyệt web phổ biến?', a: '<b>Google Chrome, Cốc Cốc, Microsoft Edge, Mozilla Firefox, Safari</b>.<br/>(Word, Excel, Unikey KHÔNG phải trình duyệt web!).' },
+      { cat: 'Bài 6 – WWW', q: 'Bookmark (Đánh dấu) trên trình duyệt dùng để làm gì?', a: 'Dùng để <b>lưu địa chỉ các trang web yêu thích</b> giúp truy cập lại nhanh chóng.' },
+      { cat: 'Bài 7 – Tìm kiếm', q: 'Máy tìm kiếm là gì? Nêu 4 ví dụ phổ biến?', a: 'Là <b>website đặc biệt</b> giúp tìm kiếm thông tin trên Internet.<br/>Ví dụ: <b>Google, Bing, Yahoo, Cốc Cốc</b>.' },
+      { cat: 'Bài 7 – Tìm kiếm', q: 'Làm thế nào để tìm CHÍNH XÁC một cụm từ không bị tách rời?', a: 'Đặt cụm từ khóa trong cặp dấu ngoặc kép <b>"..."</b>.<br/>Ví dụ: <b>"cách phòng chống dịch sốt xuất huyết"</b>.' },
+      { cat: 'Bài 7 – Tìm kiếm', q: 'Tiêu chí chọn từ khóa tìm kiếm hiệu quả?', a: '<b>Ngắn gọn, cụ thể, rõ ràng</b>, đúng nội dung cần tìm; tránh gõ quá dài như một bức thư hoặc quá chung chung.' },
+      { cat: 'Bài 8 – Email', q: 'Cấu trúc chuẩn của một địa chỉ thư điện tử?', a: '<b>&lt;Tên đăng nhập&gt;@&lt;Tên miền nhà cung cấp dịch vụ&gt;</b><br/>(Không dấu cách, chỉ có đúng 1 kí tự @).' },
+      { cat: 'Bài 8 – Email', q: 'Ưu điểm nổi bật của Email so với thư bưu điện?', a: 'Gửi/nhận gần như <b>tức thời</b>, gửi cùng lúc cho <b>nhiều người</b>, đính kèm tệp dữ liệu, chi phí thấp, dễ lưu trữ.' },
+      { cat: 'Bài 8 – Email', q: 'Nhược điểm của dịch vụ thư điện tử là gì?', a: 'Phải có thiết bị kết nối Internet; dễ gặp <b>thư rác (Spam)</b>, thư quảng cáo, <b>virus/mã độc</b> và thư lừa đảo.' },
+      { cat: 'Bài 9 – An toàn', q: 'Thế nào là một mật khẩu mạnh và an toàn?', a: 'Dài (từ 8 kí tự trở lên), kết hợp <b>chữ HOA, chữ thường, chữ số và kí tự đặc biệt</b> (VD: Thcs@Detham#2026).' },
+      { cat: 'Bài 9 – An toàn', q: '5 quy tắc an toàn khi sử dụng Internet là gì?', a: '1. <b>Giữ an toàn</b> • 2. <b>Không gặp gỡ</b> • 3. <b>Đừng chấp nhận</b> • 4. <b>Kiểm tra độ tin cậy</b> • 5. <b>Hãy nói ra</b>.' },
+      { cat: 'Bài 9 – An toàn', q: 'Trước khi đăng ảnh chụp chung với bạn bè lên mạng cần làm gì?', a: 'Phải <b>hỏi ý kiến và được sự đồng ý</b> của các bạn có mặt trong ảnh (tôn trọng quyền riêng tư).' }
+    ];
+    let fcIdx = 0;
+    function renderCard() {
+      const c = flashcards[fcIdx];
+      document.getElementById('flashcard-el').classList.remove('flipped');
+      document.getElementById('fc-cat').textContent = c.cat;
+      document.getElementById('fc-q').innerHTML = c.q;
+      document.getElementById('fc-a').innerHTML = c.a;
+      document.getElementById('fc-counter').textContent = `Thẻ ${fcIdx + 1} / ${flashcards.length}`;
+    }
+    function moveCard(d) { fcIdx = (fcIdx + d + flashcards.length) % flashcards.length; renderCard(); }
+    function shuffleCards() { flashcards = shuffle(flashcards); fcIdx = 0; renderCard(); }
+
+    // ==================== TAB 2: DẠNG 1 (24 CÂU ĐỀ CƯƠNG) ====================
+    const D1_DATA = [
+      { code: '1.1', ch: 'B5', q: 'Mạng Internet là gì?', opts: ['Là mạng kết nối các máy tính trong một phòng học.', 'Là mạng liên kết các mạng máy tính trên phạm vi toàn thế giới.', 'Là mạng máy tính chỉ dành riêng cho các cơ quan chính phủ.', 'Là hệ thống chỉ gồm các máy tính được nối dây cáp với nhau.'], ans: 1, exp: 'Internet là mạng liên kết các mạng máy tính trên phạm vi toàn thế giới.' },
+      { code: '1.2', ch: 'B5', q: 'Phát biểu nào sau đây nêu ĐÚNG NHẤT về bản chất của mạng Internet?', opts: ['Là mạng diện rộng thuộc quyền sở hữu của một quốc gia lớn.', 'Là mạng máy tính toàn cầu kết nối hàng triệu máy tính và thiết bị thông minh khắp thế giới.', 'Là hệ thống các trang web chỉ hoạt động khi có máy chủ đặt tại Việt Nam.', 'Là mạng nội bộ của các trường học và viện nghiên cứu trên toàn cầu.'], ans: 1, exp: 'Internet là mạng máy tính toàn cầu kết nối hàng triệu máy tính và thiết bị thông minh khắp thế giới.' },
+      { code: '1.3', ch: 'B5', q: 'Điền từ thích hợp vào chỗ trống: "Internet là mạng liên kết các ... trên quy mô toàn cầu."', opts: ['màn hình máy tính.', 'phần mềm máy tính.', 'mạng máy tính.', 'người lập trình viên.'], ans: 2, exp: 'Internet là mạng liên kết các mạng máy tính trên quy mô toàn cầu.' },
+      { code: '2.1', ch: 'B5', q: 'Đặc điểm nào sau đây KHÔNG PHẢI là đặc điểm chính của mạng Internet?', opts: ['Phủ sóng trên phạm vi toàn cầu và dễ tiếp cận.', 'Thuộc quyền sở hữu duy nhất của một công ty công nghệ lớn.', 'Có tính tương tác cao và chia sẻ dữ liệu đa dạng.', 'Được tạo thành từ nhiều mạng máy tính nhỏ kết nối lại với nhau.'], ans: 1, exp: 'Internet có tính không chủ sở hữu — không thuộc quyền sở hữu của bất kỳ công ty hay cá nhân nào.' },
+      { code: '2.2', ch: 'B5', q: 'Ai là người sở hữu mạng Internet toàn cầu?', opts: ['Chính phủ các nước phát triển.', 'Các công ty viễn thông lớn trên thế giới.', 'Internet không thuộc quyền sở hữu của bất kỳ cá nhân hay tổ chức duy nhất nào.', 'Tập đoàn phần mềm Microsoft.'], ans: 2, exp: 'Một trong 4 đặc điểm chính của Internet là tính không chủ sở hữu.' },
+      { code: '2.3', ch: 'B5', q: 'Hành động nào sau đây thể hiện lợi ích của Internet trong lĩnh vực GIẢI TRÍ và HỌC TẬP của học sinh?', opts: ['Nghe bài giảng trực tuyến và nghe một bản nhạc yêu thích sau giờ học.', 'Thức thâu đêm để chơi trò chơi trực tuyến bạo lực.', 'Tự ý tải thông tin giả mạo lên mạng xã hội để tăng lượt xem.', 'Gửi thông tin cá nhân của bạn bè cho người lạ để nhận quà ảo.'], ans: 0, exp: 'Nghe bài giảng trực tuyến (học tập) và nghe nhạc lành mạnh sau giờ học (giải trí) là lợi ích tích cực của Internet.' },
+      { code: '3.1', ch: 'B6', q: 'Mạng thông tin toàn cầu có tên tiếng Anh viết tắt là gì?', opts: ['LAN.', 'WWW (World Wide Web).', 'HTTP.', 'HTML.'], ans: 1, exp: 'Mạng thông tin toàn cầu có tên tiếng Anh là World Wide Web (viết tắt WWW).' },
+      { code: '3.2', ch: 'B6', q: 'Phần mềm nào sau đây được gọi là trình duyệt web (Web Browser) dùng để truy cập Internet?', opts: ['Google Chrome, Cốc Cốc, Microsoft Edge, Mozilla Firefox.', 'Microsoft Word, Microsoft Excel, Microsoft PowerPoint.', 'Windows Defender, Kaspersky Antivirus.', 'Unikey, EVKey.'], ans: 0, exp: 'Chrome, Cốc Cốc, Edge, Firefox là các trình duyệt web. (B là phần mềm văn phòng, C là diệt virus, D là bộ gõ tiếng Việt).' },
+      { code: '3.3', ch: 'B6', q: 'Khái niệm "Website" được hiểu chính xác là gì?', opts: ['Một đoạn văn bản ngắn hiển thị trên màn hình máy tính.', 'Tập hợp một hoặc nhiều trang web liên quan được tổ chức dưới một địa chỉ truy cập chung.', 'Tên của sợi dây cáp mạng nối từ máy tính vào modem.', 'Một loại virus máy tính chuyên đánh cắp dữ liệu người dùng.'], ans: 1, exp: 'Website là tập hợp một hoặc nhiều trang web liên quan tổ chức dưới một địa chỉ truy cập chung.' },
+      { code: '4.1', ch: 'B7', q: 'Bạn Nam muốn tìm kiếm thông tin về danh lam thắng cảnh "Động Phong Nha Quảng Bình" trên máy tìm kiếm Google. Từ khóa nào sau đây là ngắn gọn, chính xác và hiệu quả nhất?', opts: ['Hãy cho tôi biết địa chỉ và vẻ đẹp của Động Phong Nha ở tỉnh Quảng Bình.', '"Động Phong Nha Quảng Bình"', 'Tìm tất cả hình ảnh về hang động tại Việt Nam.', 'Động Quảng Bình.'], ans: 1, exp: 'Từ khóa "Động Phong Nha Quảng Bình" vừa ngắn gọn, cụ thể, vừa dùng dấu ngoặc kép để tìm chính xác cụm từ.' },
+      { code: '4.2', ch: 'B7', q: 'Để tìm kiếm chính xác cụm từ "cách phòng chống dịch sốt xuất huyết" mà không bị tách rời từng từ đơn lẻ, em nên nhập từ khóa như thế nào vào máy tìm kiếm?', opts: ['[cách phòng chống dịch sốt xuất huyết]', '(cách phòng chống dịch sốt xuất huyết)', '"cách phòng chống dịch sốt xuất huyết"', '*cách phòng chống dịch sốt xuất huyết*'], ans: 2, exp: 'Đặt cụm từ trong cặp dấu ngoặc kép "..." giúp máy tìm kiếm tìm đúng nguyên cụm từ đó.' },
+      { code: '4.3', ch: 'B7', q: 'Bạn Lan muốn tìm tài liệu về "Lịch sử hình thành trường THCS Đề Thám". Nhóm từ khóa nào dưới đây sẽ đem lại kết quả sát thực và nhanh nhất?', opts: ['Lịch sử trường cấp hai.', '"lịch sử trường THCS Đề Thám"', 'Giới thiệu trường học hay nhất năm nay.', 'Tôi muốn biết về ngôi trường tên là Đề Thám.'], ans: 1, exp: 'Từ khóa "lịch sử trường THCS Đề Thám" ngắn gọn, đúng trọng tâm và có ngoặc kép.' },
+      { code: '5.1', ch: 'B8', q: 'Ưu điểm nổi bật nhất của thư điện tử (Email) so với thư chuyển phát truyền thống (thư bưu điện) là gì?', opts: ['Thời gian gửi và nhận thư gần như tức thời; có thể gửi cùng lúc cho nhiều người và gửi kèm nhiều dạng tệp dữ liệu.', 'Người gửi không cần phải biết địa chỉ thư của người nhận.', 'Không cần máy tính hay điện thoại thông minh vẫn gửi được thư.', 'Luôn luôn tuyệt đối an toàn 100% không bao giờ gặp nguy cơ lộ mật khẩu.'], ans: 0, exp: 'Email gửi/nhận tức thời, gửi nhiều người cùng lúc và đính kèm được tệp văn bản, hình ảnh...' },
+      { code: '5.2', ch: 'B8', q: 'Nhược điểm cơ bản của dịch vụ thư điện tử là gì?', opts: ['Chi phí gửi thư rất đắt đỏ tính theo từng trang văn bản.', 'Cần phải có thiết bị kết nối mạng Internet và có nguy cơ nhận phải thư rác, thư chứa virus độc hại.', 'Chỉ gửi được trong giờ hành chính của các ngày làm việc trong tuần.', 'Người nhận bắt buộc phải ngồi đợi trước màn hình máy tính thì thư mới tới được.'], ans: 1, exp: 'Nhược điểm của Email là phụ thuộc thiết bị có kết nối Internet và nguy cơ gặp thư rác (Spam), virus, lừa đảo.' },
+      { code: '5.3', ch: 'B8', q: 'Dịch vụ thư điện tử KHÔNG cho phép người dùng thực hiện thao tác nào sau đây?', opts: ['Gửi kèm theo tệp văn bản hoặc hình ảnh kỹ thuật số.', 'Chuyển tiếp (Forward) nội dung bức thư cho một người bạn khác.', 'Chuyển phát trực tiếp một món đồ vật thể (như bó hoa, hộp quà bánh) qua màn hình.', 'Gửi cùng một nội dung thư đến nhiều người nhận khác nhau cùng một lúc.'], ans: 2, exp: 'Email chỉ truyền dữ liệu số, không thể chuyển phát đồ vật thể thực như hoa hay quà bánh.' },
+      { code: '6.1', ch: 'B8', q: 'Một địa chỉ thư điện tử tiêu chuẩn có cấu trúc dạng tổng quát là gì?', opts: ['<Tên máy chủ> # <Tên người dùng>', '<Tên đăng nhập> @ <Tên miền nhà cung cấp dịch vụ>', '<Họ và tên> : <Số điện thoại>', 'www.<Tên người dùng>.com'], ans: 1, exp: 'Cấu trúc chuẩn của địa chỉ Email: <Tên đăng nhập>@<Tên miền nhà cung cấp dịch vụ>.' },
+      { code: '6.2', ch: 'B8', q: 'Địa chỉ thư điện tử nào sau đây là địa chỉ HỢP LỆ theo quy chuẩn?', opts: ['hocsinh thcs@gmail.com (chứa dấu cách trống).', 'nguyenvanan.lop6a@gmail.com', 'lethimai#yahoo.com (dùng sai ký tự phân cách).', 'tranthib@.com (thiếu tên máy chủ dịch vụ).'], ans: 1, exp: 'nguyenvanan.lop6a@gmail.com không có dấu cách, có đúng 1 kí tự @ và tên miền đầy đủ.' },
+      { code: '6.3', ch: 'B8', q: 'Khi đăng ký tài khoản thư điện tử, mật khẩu nào dưới đây được đánh giá là MẬT KHẨU MẠNH và AN TOÀN nhất?', opts: ['12345678', 'abcdefgh', 'ngaythangnamsinh', 'Thcs@Detham#2026 (kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt)'], ans: 3, exp: 'Mật khẩu mạnh cần đủ dài và kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt.' },
+      { code: '7.1', ch: 'B9', q: 'Thông tin nào sau đây thuộc về THÔNG TIN CÁ NHÂN TUYỆT ĐỐI KHÔNG NÊN tùy tiện công khai trên mạng Internet?', opts: ['Họ tên đầy đủ, ngày tháng năm sinh, địa chỉ nhà, số điện thoại, mật khẩu tài khoản.', 'Tên bài hát thiếu nhi mà em thích nhất.', 'Tên một cuốn truyện tranh em vừa đọc tại thư viện.', 'Danh ngôn về tình bạn hay mà em sưu tầm được.'], ans: 0, exp: 'Họ tên, ngày sinh, địa chỉ, SĐT và mật khẩu là thông tin cá nhân nhạy cảm phải được bảo mật.' },
+      { code: '7.2', ch: 'B9', q: 'Khi nhận được một tin nhắn từ người lạ trên mạng với nội dung: "Bạn đã trúng thưởng 50 triệu đồng, hãy nhấp vào đường link dưới đây và nhập mật khẩu tài khoản để nhận thưởng", em nên xử lý như thế nào?', opts: ['Lập tức nhấp vào đường link và nhập ngay mật khẩu để nhận tiền thưởng.', 'Chuyển tiếp tin nhắn cho tất cả bạn bè trong lớp để cùng chia giải thưởng.', 'Tuyệt đối không nhấp vào đường link lạ, không cung cấp thông tin và báo ngay cho cha mẹ hoặc thầy cô giáo biết.', 'Nhắn lại hỏi xin số tài khoản của người gửi tin nhắn.'], ans: 2, exp: 'Đây là tin nhắn lừa đảo đánh cắp tài khoản. Áp dụng quy tắc "Đừng chấp nhận" và "Hãy nói ra".' },
+      { code: '7.3', ch: 'B9', q: 'Để bảo vệ thiết bị và tài khoản của mình khỏi nguy cơ bị kẻ xấu xâm nhập, hành vi nào sau đây là ĐÚNG ĐẮN?', opts: ['Luôn đăng nhập tài khoản trên các máy tính công cộng và chọn lưu mật khẩu tự động.', 'Đặt mật khẩu phức tạp, không chia sẻ mật khẩu cho bạn bè và luôn đăng xuất tài khoản sau khi dùng xong trên máy tính lạ.', 'Mở bất kỳ tệp đính kèm nào được gửi từ các email lạ không rõ danh tính.', 'Tắt tính năng bảo vệ và gỡ bỏ phần mềm diệt virus trên máy tính.'], ans: 1, exp: 'Đặt mật khẩu mạnh, giữ bí mật và luôn đăng xuất trên máy tính công cộng là biện pháp bảo vệ an toàn.' },
+      { code: '8.1', ch: 'B9', q: 'Trước khi đăng tải hoặc chia sẻ một bức ảnh chụp chung của cả nhóm bạn lên mạng xã hội, hành động nào là văn minh và đúng luật?', opts: ['Cứ tự ý đăng tải vì ảnh do mình chụp nên mình có toàn quyền.', 'Hỏi ý kiến và được sự đồng ý của các bạn có mặt trong ảnh trước khi đăng.', 'Ghép thêm những biểu tượng xấu xí để trêu chọc bạn rồi mới đăng lên.', 'Đăng ảnh kèm theo số điện thoại và địa chỉ nhà riêng của bạn mình.'], ans: 1, exp: 'Cần tôn trọng quyền riêng tư của bạn bè bằng cách hỏi ý kiến trước khi đăng ảnh có mặt họ.' },
+      { code: '8.2', ch: 'B9', q: 'Khi thấy một bài viết trên mạng chưa được kiểm chứng có nội dung bôi nhọ, nói xấu một người khác, em nên làm gì?', opts: ['Bình luận thêm những lời xúc phạm để trêu đùa.', 'Chia sẻ ngay bài viết lên trang cá nhân của mình để câu like.', 'Không like, không bình luận ác ý, không chia sẻ thông tin xấu độc và có thể báo cáo vi phạm (Report) nội dung đó.', 'Nhắn tin rủ các bạn trong lớp vào chia sẻ thật nhiều.'], ans: 2, exp: 'Không tiếp tay lan truyền nội dung xấu độc, chưa kiểm chứng; báo cáo vi phạm để bảo vệ không gian mạng sạch.' },
+      { code: '8.3', ch: 'B9', q: 'Hành vi nào sau đây vi phạm quy tắc chia sẻ thông tin an toàn và hợp pháp trên không gian mạng?', opts: ['Chia sẻ một bài thơ do chính mình sáng tác lên trang cá nhân.', 'Lấy bài văn của bạn khác rồi tự ý ghi tên mình là tác giả và đăng lên mạng.', 'Gửi link bài giảng môn Tin học của thầy cô cho bạn cùng lớp cùng học tập.', 'Chia sẻ lịch thi học kì của nhà trường đã được thông báo chính thức.'], ans: 1, exp: 'Lấy bài của người khác và mạo nhận tên mình là hành vi vi phạm bản quyền.' }
+    ];
+
+    let d1User = {};
+    let d1Filter = 'all';
+    function renderD1(filter = d1Filter) {
+      d1Filter = filter;
+      const list = filter === 'all' ? D1_DATA : D1_DATA.filter(x => x.ch === filter);
+      const wrap = document.getElementById('d1-list');
+      wrap.innerHTML = list.map(item => {
+        const idx = D1_DATA.indexOf(item);
+        const chosen = d1User[idx];
+        return `
+          <div class="q-card" id="d1-card-${idx}">
+            <div class="q-head">
+              <div class="q-title"><span class="q-num">Câu ${item.code}</span> ${item.q}</div>
+              <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+                <span class="badge badge-blue">${item.ch.replace('B','Bài ')}</span>
+                <button class="btn btn-outline btn-sm" onclick="toggleExp('d1-exp-${idx}')">Giải thích</button>
+              </div>
+            </div>
+            <div class="options-grid">
+              ${item.opts.map((o, oi) => `
+                <button class="opt-btn ${chosen === oi ? 'selected' : ''}" id="d1-${idx}-${oi}" onclick="selectD1(${idx}, ${oi})">
+                  <span class="opt-letter">${'ABCD'[oi]}</span><span>${o}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="explain-box" id="d1-exp-${idx}"><strong>Đáp án ${'ABCD'[item.ans]}:</strong> ${item.exp}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    function selectD1(qi, oi) {
+      d1User[qi] = oi;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`d1-${qi}-${i}`);
+        if (b) b.classList.toggle('selected', i === oi);
+      }
+      markCompleted('d1-' + qi);
+    }
+    function gradeD1() {
+      const list = d1Filter === 'all' ? D1_DATA : D1_DATA.filter(x => x.ch === d1Filter);
+      let ok = 0;
+      list.forEach(item => {
+        const idx = D1_DATA.indexOf(item);
+        const chosen = d1User[idx];
+        const card = document.getElementById(`d1-card-${idx}`);
+        if (!card) return;
+        card.classList.remove('correct', 'wrong');
+        for (let i = 0; i < 4; i++) {
+          const b = document.getElementById(`d1-${idx}-${i}`);
+          b.classList.remove('is-correct', 'is-wrong');
+          if (i === item.ans) b.classList.add('is-correct');
+          else if (i === chosen && chosen !== item.ans) b.classList.add('is-wrong');
+        }
+        if (chosen === item.ans) { ok++; card.classList.add('correct'); }
+        else card.classList.add('wrong');
+        document.getElementById(`d1-exp-${idx}`).classList.add('show');
+      });
+      document.getElementById('d1-status').innerHTML = `<strong>Kết quả Dạng 1: ${ok}/${list.length} câu đúng (${(ok/list.length*10).toFixed(2)} điểm)</strong>`;
+    }
+    function resetD1() {
+      d1User = {};
+      document.getElementById('d1-status').textContent = 'Lọc theo bài học hoặc làm trọn bộ 24 câu đề cương.';
+      renderD1(d1Filter);
+    }
+
+    // ==================== TAB 2: DẠNG 2 (11 BÀI ĐÚNG - SAI ĐỀ CƯƠNG) ====================
+    const D2_DATA = [
+      {
+        code: '1.1', ch: 'B5', title: 'Khi tìm hiểu về mạng máy tính và Internet, các bạn học sinh đưa ra các nhận định sau:',
+        stmts: [
+          { lbl: 'a)', text: 'Internet là một mạng máy tính toàn cầu kết nối hàng triệu thiết bị trên khắp thế giới.', ans: true, exp: 'Đúng theo định nghĩa mạng Internet.' },
+          { lbl: 'b)', text: 'Mạng Internet thuộc quyền sở hữu độc quyền của một cơ quan thuộc Liên Hợp Quốc.', ans: false, exp: 'Sai vì Internet có tính không chủ sở hữu, không thuộc tổ chức nào.' },
+          { lbl: 'c)', text: 'Mọi người trên khắp thế giới có thể kết nối vào Internet để tìm kiếm thông tin, học tập và giải trí.', ans: true, exp: 'Đúng — thể hiện tính toàn cầu và lợi ích của Internet.' },
+          { lbl: 'd)', text: 'Để sử dụng Internet, người dùng bắt buộc phải dùng máy tính bảng chuyên dụng, điện thoại thông minh không thể vào được.', ans: false, exp: 'Sai vì máy tính bàn, laptop, điện thoại thông minh đều kết nối Internet được.' }
+        ]
+      },
+      {
+        code: '1.2', ch: 'B5', title: 'Đánh giá tính Đúng hoặc Sai của các nhận định dưới đây về đặc điểm của mạng Internet:',
+        stmts: [
+          { lbl: 'a)', text: 'Internet hoạt động liên tục 24/7 và thông tin được cập nhật liên tục từng giây.', ans: true, exp: 'Đúng — thể hiện tính cập nhật và sẵn sàng cao của Internet.' },
+          { lbl: 'b)', text: 'Chỉ những người làm việc trong ngành công nghệ thông tin mới có quyền kết nối vào Internet.', ans: false, exp: 'Sai vì mọi người dùng đăng kí dịch vụ với ISP đều có thể kết nối Internet.' },
+          { lbl: 'c)', text: 'Internet cung cấp môi trường làm việc, trao đổi thông tin mang tính tương tác đa chiều.', ans: true, exp: 'Đúng — thể hiện tính tương tác của Internet.' },
+          { lbl: 'd)', text: 'Internet có một máy chủ trung tâm duy nhất, nếu máy chủ này tắt thì toàn bộ mạng thế giới ngừng hoạt động.', ans: false, exp: 'Sai vì Internet là hệ thống phân tán gồm hàng triệu mạng và máy chủ liên kết với nhau.' }
+        ]
+      },
+      {
+        code: '2.1', ch: 'B6', title: 'Trong tiết thực hành Tin học về Mạng thông tin toàn cầu (World Wide Web), các nhóm thảo luận về các khái niệm cơ bản:',
+        stmts: [
+          { lbl: 'a)', text: 'World Wide Web (viết tắt là WWW) là một dịch vụ thông tin trên mạng Internet.', ans: true, exp: 'Đúng — WWW là dịch vụ tổ chức thông tin toàn cầu trên Internet.' },
+          { lbl: 'b)', text: 'Trang web là văn bản đặc biệt được tạo bằng ngôn ngữ siêu văn bản và có thể chứa siêu liên kết.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Google Chrome, Cốc Cốc và Word là ba trình duyệt web phổ biến nhất hiện nay.', ans: false, exp: 'Sai vì Microsoft Word là phần mềm soạn thảo văn bản, không phải trình duyệt web.' },
+          { lbl: 'd)', text: 'Mỗi trang web trên Internet đều có một địa chỉ truy cập duy nhất (gọi là URL).', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        code: '2.2', ch: 'B6', title: 'Để phục vụ việc học tập hàng ngày, học sinh sử dụng trình duyệt web để khai thác thông tin:',
+        stmts: [
+          { lbl: 'a)', text: 'Trang web https://tratu.soha.vn có thể được dùng để tra cứu nghĩa của từ ngữ tiếng Anh và tiếng Việt.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Để xem dự báo thời tiết tại địa phương, ta có thể truy cập trang web của Trung tâm Dự báo Khí tượng Thủy văn Quốc gia.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Muốn mở một trang web, ta phải gõ địa chỉ trang web vào ô tìm kiếm của phần mềm gõ tiếng Việt Unikey.', ans: false, exp: 'Sai vì phải gõ địa chỉ vào thanh địa chỉ của trình duyệt web (Chrome, Edge, Cốc Cốc...).' },
+          { lbl: 'd)', text: 'Khi nhấp chuột vào một siêu liên kết trên trang web, trình duyệt sẽ tự động chuyển đến nội dung hoặc trang web liên kết tương ứng.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        code: '2.3', ch: 'B6', title: 'Khi tìm hiểu về cấu trúc website và các thành phần hiển thị, các bạn nêu ra các ý kiến sau:',
+        stmts: [
+          { lbl: 'a)', text: 'Website là một tập hợp các trang web liên quan được truy cập thông qua một địa chỉ trang chủ chung.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Trang chủ (Homepage) luôn là trang web đầu tiên được mở ra khi truy cập vào địa chỉ một website.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Để đọc tin tức thời sự hàng ngày, học sinh chỉ có thể nghe đài phát thanh chứ không thể đọc trên các trang báo điện tử.', ans: false, exp: 'Sai vì học sinh có thể đọc tin tức nhanh chóng trên các trang báo điện tử qua Internet.' },
+          { lbl: 'd)', text: 'Siêu văn bản (Hypertext) là văn bản có tích hợp hình ảnh, âm thanh, video và các liên kết dẫn tới văn bản khác.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        code: '3.1', ch: 'B7', title: 'Khi thực hiện tìm kiếm tư liệu học tập trên Internet bằng máy tìm kiếm Google:',
+        stmts: [
+          { lbl: 'a)', text: 'Máy tìm kiếm là một trang web đặc biệt giúp người sử dụng tìm kiếm thông tin trên Internet theo yêu cầu.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Từ khóa tìm kiếm là một từ hoặc cụm từ ngắn gọn thể hiện nội dung thông tin em cần tìm.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Đặt từ khóa tìm kiếm càng dài như một bức thư hoàn chỉnh sẽ luôn cho kết quả nhanh và chính xác nhất.', ans: false, exp: 'Sai vì từ khóa dài dòng dễ gây nhiễu; từ khóa cần ngắn gọn, cụ thể và sát nội dung.' },
+          { lbl: 'd)', text: 'Đặt cụm từ khóa trong cặp dấu ngoặc kép "..." giúp máy tìm kiếm trả về các trang chứa chính xác cụm từ đó.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        code: '3.2', ch: 'B7', title: 'Bạn Bình được phân công tìm hiểu về chủ đề "Bảo vệ môi trường biển tại Đà Nẵng". Nhận định về các thao tác của Bình:',
+        stmts: [
+          { lbl: 'a)', text: 'Bình mở trình duyệt Cốc Cốc và truy cập vào trang máy tìm kiếm www.google.com.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Bình nhập từ khóa "Bảo vệ môi trường biển Đà Nẵng" vào ô tìm kiếm rồi nhấn phím Enter.', ans: true, exp: 'Đúng — từ khóa rõ ràng, trọng tâm.' },
+          { lbl: 'c)', text: 'Máy tìm kiếm hiển thị danh sách các kết quả, Bình nhấp chuột vào liên kết phù hợp để đọc nội dung.', ans: true, exp: 'Đúng.' },
+          { lbl: 'd)', text: 'Mọi kết quả hiển thị đầu tiên trên máy tìm kiếm đều luôn đúng 100% và không cần kiểm chứng hay so sánh.', ans: false, exp: 'Sai vì kết quả đầu tiên có thể là quảng cáo hoặc nguồn thiếu chính xác; luôn cần kiểm chứng.' }
+        ]
+      },
+      {
+        code: '3.3', ch: 'B7', title: 'Khi phân tích về các công cụ và kỹ thuật tìm kiếm thông tin:',
+        stmts: [
+          { lbl: 'a)', text: 'Google, Bing, Yahoo là các ví dụ tiêu biểu về máy tìm kiếm thông tin trên Internet.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Kết quả tìm kiếm trả về thường gồm tiêu đề trang, đoạn trích ngắn nội dung và địa chỉ liên kết trang web.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Muốn tìm kiếm hình ảnh, ta phải chuyển sang mục tìm kiếm Video trên thanh công cụ của máy tìm kiếm.', ans: false, exp: 'Sai vì muốn tìm hình ảnh phải chọn mục Hình ảnh (Images), không phải Video.' },
+          { lbl: 'd)', text: 'Việc chọn từ khóa chính xác và ngắn gọn giúp tiết kiệm rất nhiều thời gian lọc thông tin.', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        code: '4.1', ch: 'B9', title: 'Nhận định Đúng hoặc Sai về các quy tắc an toàn khi tham gia hoạt động trên Internet:',
+        stmts: [
+          { lbl: 'a)', text: 'Không nên cung cấp họ tên đầy đủ, số điện thoại, địa chỉ nhà hay tên trường học cho người lạ trên mạng.', ans: true, exp: 'Đúng — quy tắc Giữ an toàn.' },
+          { lbl: 'b)', text: 'Khi bị kẻ xấu đe dọa, bắt nạt trên mạng xã hội, em nên im lặng chịu đựng một mình, không được nói với ai.', ans: false, exp: 'Sai — phải áp dụng quy tắc "Hãy nói ra": báo ngay cho cha mẹ hoặc thầy cô.' },
+          { lbl: 'c)', text: 'Cần nhờ cha mẹ hoặc thầy cô giáo hướng dẫn và hỗ trợ khi thiết lập tài khoản và bảo vệ thông tin cá nhân.', ans: true, exp: 'Đúng.' },
+          { lbl: 'd)', text: 'Chia sẻ mật khẩu tài khoản cho các bạn thân trong lớp để cùng chơi game chung là hành động an toàn.', ans: false, exp: 'Sai vì mật khẩu là bí mật cá nhân, tuyệt đối không chia sẻ kể cả với bạn thân.' }
+        ]
+      },
+      {
+        code: '4.2', ch: 'B9', title: 'Để nhận diện và phòng ngừa thông điệp lừa đảo trên mạng, xác định tính Đúng hoặc Sai:',
+        stmts: [
+          { lbl: 'a)', text: 'Các tin nhắn thông báo trúng thưởng lớn yêu cầu nạp thẻ cào hoặc chuyển tiền phí nhận giải đều là lừa đảo.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Các đường link lạ gửi qua tin nhắn từ tài khoản lạ có thể chứa mã độc đánh cắp tài khoản cá nhân.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Nếu thấy một tài khoản bạn bè bỗng nhiên nhắn tin mượn tiền gấp, em nên gọi điện thoại xác nhận trực tiếp trước.', ans: true, exp: 'Đúng vì tài khoản bạn bè có thể đã bị kẻ xấu chiếm đoạt.' },
+          { lbl: 'd)', text: 'Học sinh lớp 6 có thể thoải mái chia sẻ hình ảnh chụp thẻ bảo hiểm y tế, căn cước công dân lên mạng xã hội.', ans: false, exp: 'Sai vì thẻ BHYT, CCCD chứa thông tin cá nhân nhạy cảm dễ bị lợi dụng lừa đảo.' }
+        ]
+      },
+      {
+        code: '4.3', ch: 'B9', title: 'Đánh giá tính Đúng hoặc Sai về hành vi ứng xử và chia sẻ thông tin hợp pháp trên không gian mạng:',
+        stmts: [
+          { lbl: 'a)', text: 'Tôn trọng quyền riêng tư của người khác bằng cách không tự ý phát tán thông tin, hình ảnh cá nhân của bạn bè.', ans: true, exp: 'Đúng.' },
+          { lbl: 'b)', text: 'Được phép sao chép nguyên văn bài viết có bản quyền của tác giả khác và nhận đó là của mình.', ans: false, exp: 'Sai vì đó là hành vi vi phạm bản quyền.' },
+          { lbl: 'c)', text: 'Không đăng tải, không chia sẻ những thông tin sai sự thật, tin đồn thất thiệt gây hoang mang trong nhà trường.', ans: true, exp: 'Đúng.' },
+          { lbl: 'd)', text: 'Sử dụng từ ngữ lịch sự, hòa nhã và tôn trọng lẫn nhau khi trao đổi trong các diễn đàn, nhóm học tập trực tuyến.', ans: true, exp: 'Đúng.' }
+        ]
+      }
+    ];
+
+    let d2User = {};
+    let d2Filter = 'all';
+    function renderD2(filter = d2Filter) {
+      d2Filter = filter;
+      const list = filter === 'all' ? D2_DATA : D2_DATA.filter(x => x.ch === filter);
+      const wrap = document.getElementById('d2-list');
+      wrap.innerHTML = list.map(q => {
+        const qi = D2_DATA.indexOf(q);
+        return `
+          <div class="q-card">
+            <div class="q-head">
+              <div class="q-title"><span class="q-num">Bài tập ${q.code}</span> ${q.title}</div>
+              <span class="badge badge-teal">${q.ch.replace('B','Bài ')}</span>
+            </div>
+            <table class="tf-table">
+              <thead><tr><th>Khẳng định</th><th class="center">Đúng</th><th class="center">Sai</th></tr></thead>
+              <tbody>
+                ${q.stmts.map((s, si) => {
+                  const chosen = d2User[`${qi}-${si}`];
+                  return `
+                    <tr>
+                      <td><b>${s.lbl}</b> ${s.text}<div class="explain-box" id="d2-exp-${qi}-${si}">${s.exp}</div></td>
+                      <td class="center"><button class="tf-choice ${chosen === true ? 'selected' : ''}" id="d2-${qi}-${si}-T" onclick="selectD2(${qi},${si},true)">Đúng</button></td>
+                      <td class="center"><button class="tf-choice ${chosen === false ? 'selected' : ''}" id="d2-${qi}-${si}-F" onclick="selectD2(${qi},${si},false)">Sai</button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+    }
+    function selectD2(qi, si, val) {
+      d2User[`${qi}-${si}`] = val;
+      document.getElementById(`d2-${qi}-${si}-T`).classList.toggle('selected', val === true);
+      document.getElementById(`d2-${qi}-${si}-F`).classList.toggle('selected', val === false);
+      markCompleted('d2-' + qi);
+    }
+    function gradeD2() {
+      const list = d2Filter === 'all' ? D2_DATA : D2_DATA.filter(x => x.ch === d2Filter);
+      let ok = 0, total = 0;
+      list.forEach(q => {
+        const qi = D2_DATA.indexOf(q);
+        q.stmts.forEach((s, si) => {
+          total++;
+          const v = d2User[`${qi}-${si}`];
+          const bT = document.getElementById(`d2-${qi}-${si}-T`);
+          const bF = document.getElementById(`d2-${qi}-${si}-F`);
+          bT.classList.remove('is-correct', 'is-wrong');
+          bF.classList.remove('is-correct', 'is-wrong');
+          (s.ans ? bT : bF).classList.add('is-correct');
+          if (v === s.ans) ok++;
+          else if (v !== undefined) (v ? bT : bF).classList.add('is-wrong');
+          document.getElementById(`d2-exp-${qi}-${si}`).classList.add('show');
+        });
+      });
+      document.getElementById('d2-status').innerHTML = `<strong>Kết quả Dạng 2: ${ok}/${total} khẳng định đúng (${(ok/total*10).toFixed(2)} điểm)</strong>`;
+    }
+    function resetD2() {
+      d2User = {};
+      document.getElementById('d2-status').textContent = 'Chọn Đúng hoặc Sai cho từng ý a, b, c, d.';
+      renderD2(d2Filter);
+    }
+
+    // ==================== TAB 2: PRACTICAL SIMULATORS ====================
+    const SEARCH_TASKS = [
+      {
+        desc: 'Nhiệm vụ 1: Tìm tài liệu về "Lịch sử hình thành trường THCS Đề Thám" bằng từ khóa ngắn gọn, chính xác.',
+        mustHave: ['đề thám', 'thcs'],
+        ideal: '"lịch sử trường THCS Đề Thám"',
+        results: [
+          { ok: true, url: 'https://thcsdetham.edu.vn/gioi-thieu/lich-su-hinh-thanh', title: 'Giới thiệu lịch sử hình thành và phát triển – Trường THCS Đề Thám', desc: 'Cổng thông tin điện tử chính thức Trường THCS Đề Thám. Quá trình thành lập, truyền thống dạy và học qua các thời kỳ...' },
+          { ok: false, url: 'https://gamevui-trungthuong99.xyz/click-ngay', title: '[Quảng cáo] Nhấn nhận quà miễn phí 100% cho học sinh!', desc: 'Chỉ cần nhập mật khẩu và số điện thoại để nhận quà ngay lập tức...' },
+          { ok: false, url: 'https://blog-chua-kiem-chung.net/truong-hoc', title: 'Tin đồn thú vị về các trường cấp 2 (chưa kiểm chứng)', desc: 'Tổng hợp lời kể truyền miệng không rõ nguồn gốc...' }
+        ]
+      },
+      {
+        desc: 'Nhiệm vụ 2: Tìm thông tin về danh lam thắng cảnh "Động Phong Nha Quảng Bình" (gợi ý đặt cụm từ trong dấu ngoặc kép).',
+        mustHave: ['phong nha'],
+        ideal: '"Động Phong Nha Quảng Bình"',
+        results: [
+          { ok: true, url: 'https://vietnamtourism.gov.vn/di-san/dong-phong-nha', title: 'Động Phong Nha – Di sản thiên nhiên thế giới tại Quảng Bình', desc: 'Thông tin chính thống từ Cục Du lịch Quốc gia Việt Nam về vẻ đẹp, địa chỉ và giá trị địa chất của Động Phong Nha.' },
+          { ok: false, url: 'https://tailieu-la-abc.top/tai-ve.exe', title: 'Tải nhanh file anh_hang_dong.exe miễn phí', desc: 'Nhấn tải tệp .exe về máy tính để xem ảnh...' }
+        ]
+      },
+      {
+        desc: 'Nhiệm vụ 3: Tìm chính xác cụm từ "cách phòng chống dịch sốt xuất huyết" từ nguồn y tế uy tín.',
+        mustHave: ['sốt xuất huyết', 'phòng chống'],
+        ideal: '"cách phòng chống dịch sốt xuất huyết"',
+        results: [
+          { ok: true, url: 'https://moh.gov.vn/phong-chong-dich-sot-xuat-huyet', title: 'Khuyến cáo cách phòng chống dịch sốt xuất huyết – Bộ Y tế', desc: 'Hướng dẫn chính thức của Bộ Y tế: diệt lăng quăng, bọ gậy, ngủ màn, đậy kín dụng cụ chứa nước...' },
+          { ok: false, url: 'https://tin-don-facebook-ao.info/meo-chua-benh', title: 'Mẹo truyền miệng trị bệnh trong 1 giờ (chưa kiểm chứng)', desc: 'Bài viết chia sẻ không rõ tác giả, không có căn cứ khoa học...' }
+        ]
+      }
+    ];
+    let curSearchTask = 0;
+    function loadSearchTask(i) {
+      curSearchTask = i;
+      document.getElementById('search-task-desc').textContent = SEARCH_TASKS[i].desc;
+      document.getElementById('sim-search-in').value = '';
+      document.getElementById('sim-search-feedback').innerHTML = '';
+      document.getElementById('sim-search-results').innerHTML = '';
+    }
+    function runSimSearch() {
+      const q = document.getElementById('sim-search-in').value.trim();
+      const task = SEARCH_TASKS[curSearchTask];
+      const fb = document.getElementById('sim-search-feedback');
+      const resBox = document.getElementById('sim-search-results');
+      if (!q) { fb.innerHTML = '<div style="color:var(--danger); font-weight:700;">Hãy nhập từ khóa vào ô tìm kiếm trước!</div>'; return; }
+      const low = q.toLowerCase();
+      const hasMain = task.mustHave.every(k => low.includes(k));
+      const hasQuotes = q.startsWith('"') && q.endsWith('"') && q.length > 4;
+      const tooLong = q.split(/\s+/).length > 11;
+
+      let msg = '';
+      if (!hasMain) {
+        msg = `<div style="padding:10px 12px; border-radius:10px; background:var(--warning-soft); color:#78350f;">⚠ Từ khóa chưa sát nội dung nhiệm vụ! Gợi ý mẫu chuẩn: <b>${task.ideal}</b></div>`;
+      } else if (tooLong) {
+        msg = `<div style="padding:10px 12px; border-radius:10px; background:var(--warning-soft); color:#78350f;">⚠ Từ khóa hơi dài dòng. Nên rút ngắn gọn như: <b>${task.ideal}</b></div>`;
+      } else {
+        msg = `<div style="padding:10px 12px; border-radius:10px; background:var(--success-soft); color:#065f46;">✓ <b>Từ khóa rất tốt!</b> ${hasQuotes ? 'Em đã biết dùng dấu ngoặc kép "..." để tìm chính xác cụm từ!' : 'Mẹo nâng cao: thêm dấu ngoặc kép "..." bao quanh cụm từ để kết quả chính xác hơn nữa.'} Hãy chọn liên kết đáng tin cậy bên dưới:</div>`;
+        markCompleted('th-1');
+      }
+      fb.innerHTML = msg;
+      resBox.innerHTML = shuffle(task.results).map((r, idx) => `
+        <div class="search-result-item" onclick="pickSearchLink(${r.ok}, this)">
+          <div class="sr-url">${r.url}</div>
+          <div class="sr-title">${r.title}</div>
+          <div class="sr-desc">${r.desc}</div>
+        </div>
+      `).join('');
+    }
+    function pickSearchLink(isOk, el) {
+      if (isOk) {
+        el.style.borderColor = 'var(--success)';
+        el.style.background = 'var(--success-soft)';
+        document.getElementById('sim-search-feedback').innerHTML = '<div style="padding:10px 12px; border-radius:10px; background:var(--success-soft); color:#065f46; font-weight:700;">🎉 Hoàn hảo! Em đã chọn đúng trang web chính thống, đáng tin cậy (tên miền .edu.vn / .gov.vn) và hoàn thành Câu 1 Thực hành!</div>';
+        markCompleted('th-1');
+      } else {
+        el.style.borderColor = 'var(--danger)';
+        el.style.background = 'var(--danger-soft)';
+        document.getElementById('sim-search-feedback').innerHTML = '<div style="padding:10px 12px; border-radius:10px; background:var(--danger-soft); color:#991b1b; font-weight:700;">⛔ Cảnh báo an toàn! Liên kết này có dấu hiệu quảng cáo lừa đảo, chứa tệp độc hại (.exe) hoặc tin chưa kiểm chứng. Hãy chọn lại nguồn đáng tin cậy!</div>';
+      }
+    }
+
+    function fillSampleEmail() {
+      document.getElementById('sim-to').value = 'gv.tinhoc@thcsdetham.edu.vn';
+      document.getElementById('sim-subj').value = 'Nộp bài thực hành Tin học 6 – Nguyễn Văn An – Lớp 6A';
+      document.getElementById('sim-body').value = 'Em chào thầy/cô ạ.\nEm tên là Nguyễn Văn An, học sinh lớp 6A. Em xin gửi đính kèm bài thực hành ôn tập cuối Học kì I môn Tin học 6.\nEm cảm ơn thầy/cô ạ!';
+      document.getElementById('sim-attach').checked = true;
+    }
+    function sendSimEmail() {
+      const to = document.getElementById('sim-to').value.trim();
+      const subj = document.getElementById('sim-subj').value.trim();
+      const body = document.getElementById('sim-body').value.trim();
+      const att = document.getElementById('sim-attach').checked;
+      const fb = document.getElementById('sim-email-feedback');
+      const emailOk = /^[^\s@]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(\.[a-zA-Z]{2,})?$/.test(to) && !/[^\x00-\x7F]/.test(to);
+
+      const notes = [];
+      let pts = 0;
+      if (emailOk) { pts += 3; notes.push('✓ Địa chỉ người nhận hợp lệ (+3đ).'); }
+      else notes.push('✗ Địa chỉ người nhận sai định dạng (cần đúng dạng <tên>@<tên miền>, VD: gv.tinhoc@thcsdetham.edu.vn).');
+
+      if (subj.length >= 6) { pts += 2.5; notes.push('✓ Chủ đề (Subject) rõ ràng, ngắn gọn (+2,5đ).'); }
+      else notes.push('✗ Cần nhập Chủ đề thư rõ ràng (không bỏ trống).');
+
+      if (body.length >= 20) { pts += 2.5; notes.push('✓ Nội dung thư đầy đủ, lịch sự (+2,5đ).'); }
+      else notes.push('✗ Nội dung thư còn quá ngắn, nên có lời chào và giới thiệu họ tên, lớp.');
+
+      if (att) { pts += 2; notes.push('✓ Đã đính kèm tệp bài làm (+2đ).'); }
+      else notes.push('✗ Quên đính kèm tệp bài thực hành!');
+
+      const bg = pts >= 8 ? 'var(--success-soft)' : 'var(--warning-soft)';
+      const col = pts >= 8 ? '#065f46' : '#78350f';
+      fb.innerHTML = `<div style="padding:12px 14px; border-radius:10px; background:${bg}; color:${col};">
+        <div style="font-weight:800; font-size:15px; margin-bottom:4px;">${pts === 10 ? '🎉 Gửi thư thành công! Đạt 10/10 điểm Thực hành Email' : `Điểm mô phỏng soạn thư: ${pts}/10 điểm`}</div>
+        ${notes.map(n => `<div>${n}</div>`).join('')}
+      </div>`;
+      if (pts >= 8) markCompleted('th-2');
+    }
+
+    // ==================== MINI QUIZ & EXPANDED EXAM BANK ====================
+    const EXTRA_MCQ_BANK = [
+      // B5 variants
+      { ch: 'B5', q: 'Để kết nối máy tính vào mạng Internet, người dùng cần đăng kí dịch vụ với đơn vị nào?', opts: ['Nhà cung cấp dịch vụ Internet (ISP).', 'Nhà sản xuất màn hình máy tính.', 'Hãng sản xuất chuột và bàn phím.', 'Cửa hàng văn phòng phẩm.'], ans: 0, exp: 'Người dùng cần đăng kí với nhà cung cấp dịch vụ Internet (ISP) như VNPT, Viettel, FPT...' },
+      { ch: 'B5', q: 'Tính chất "trao đổi thông tin hai chiều giữa người dùng với nhau và với hệ thống" gọi là đặc điểm gì của Internet?', opts: ['Tính tương tác.', 'Tính ẩn danh.', 'Tính không chủ sở hữu.', 'Tính lưu trữ.'], ans: 0, exp: 'Trao đổi thông tin hai chiều là đặc điểm Tính tương tác của Internet.' },
+      { ch: 'B5', q: 'Việc nào sau đây KHÔNG NÊN làm khi sử dụng Internet?', opts: ['Sử dụng Internet liên tục nhiều giờ liền quên ăn ngủ.', 'Tìm kiếm tài liệu ôn tập môn Tin học.', 'Học ngoại ngữ trực tuyến cùng bạn bè.', 'Tra cứu từ điển trực tuyến.'], ans: 0, exp: 'Không nên sử dụng Internet liên tục nhiều giờ vì dễ gây nghiện Internet và hại sức khỏe.' },
+      { ch: 'B5', q: 'Dịch vụ nào sau đây là một dịch vụ phổ biến của Internet?', opts: ['Thư điện tử (Email) và tìm kiếm thông tin.', 'In ấn sách giáo khoa bằng máy in cơ học.', 'Gửi thư tay qua thùng thư bưu điện.', 'Đọc báo giấy buổi sáng.'], ans: 0, exp: 'Thư điện tử, WWW, tìm kiếm thông tin, lưu trữ đám mây là các dịch vụ phổ biến của Internet.' },
+      // B6 variants
+      { ch: 'B6', q: 'Chức năng "Bookmarks" (Đánh dấu) trên trình duyệt web dùng để làm gì?', opts: ['Lưu địa chỉ trang web yêu thích để mở lại nhanh.', 'Xóa toàn bộ phần mềm trên máy tính.', 'Tăng tốc độ gõ tiếng Việt có dấu.', 'Cài đặt hệ điều hành mới.'], ans: 0, exp: 'Bookmarks giúp lưu lại địa chỉ các trang web thường dùng để truy cập nhanh lần sau.' },
+      { ch: 'B6', q: 'Văn bản tích hợp nhiều dạng dữ liệu (chữ, ảnh, âm thanh, video) và chứa siêu liên kết được gọi là gì?', opts: ['Siêu văn bản (Hypertext).', 'Tệp âm thanh.', 'Bảng tính điện tử.', 'Trình duyệt web.'], ans: 0, exp: 'Siêu văn bản tích hợp đa phương tiện và có các liên kết dẫn đến trang khác.' },
+      { ch: 'B6', q: 'Trang web đầu tiên được mở ra khi em truy cập vào địa chỉ một Website gọi là gì?', opts: ['Trang chủ (Homepage).', 'Thư rác (Spam).', 'Từ khóa (Keyword).', 'Hộp thư đi (Sent).'], ans: 0, exp: 'Trang chủ (Homepage) là trang đầu tiên hiển thị khi truy cập địa chỉ một website.' },
+      { ch: 'B6', q: 'Thứ tự 3 thao tác cơ bản để truy cập một trang web bằng trình duyệt là:', opts: ['Mở trình duyệt → Nhập địa chỉ trang web vào ô địa chỉ → Nhấn Enter.', 'Nhấn Enter → Mở trình duyệt → Tắt máy tính.', 'Mở Word → Gõ địa chỉ web → Lưu tệp.', 'Mở Unikey → Nhập địa chỉ web → Nhấn Space.'], ans: 0, exp: 'Các bước: nháy đúp mở trình duyệt → nhập địa chỉ trang web vào thanh địa chỉ → nhấn Enter.' },
+      // B7 variants
+      { ch: 'B7', q: 'Trang web nào sau đây là MÁY TÌM KIẾM thông tin trên Internet?', opts: ['www.google.com, www.bing.com, www.yahoo.com.', 'www.word.vn, www.excel.vn.', 'Phần mềm Paint và Calculator.', 'Phần mềm gõ tiếng Việt Unikey.'], ans: 0, exp: 'Google, Bing, Yahoo, Cốc Cốc là các máy tìm kiếm thông tin phổ biến.' },
+      { ch: 'B7', q: 'Khi nhập từ khóa vào máy tìm kiếm, kết quả trả về thường hiển thị dưới dạng nào?', opts: ['Danh sách các liên kết kèm tiêu đề và đoạn trích ngắn nội dung.', 'Một hộp quà gửi về địa chỉ nhà riêng.', 'Màn hình tắt hoàn toàn.', 'Chỉ duy nhất 1 dòng chữ không bấm vào được.'], ans: 0, exp: 'Kết quả tìm kiếm là danh sách liên kết đến các trang web chứa từ khóa kèm tiêu đề và đoạn trích.' },
+      { ch: 'B7', q: 'Để tìm hình ảnh về "Vịnh Hạ Long" trên Google nhanh nhất, sau khi gõ từ khóa em nên chọn thẻ (tab) nào?', opts: ['Hình ảnh (Images).', 'Video.', 'Tin tức (News).', 'Bản đồ (Maps).'], ans: 0, exp: 'Chọn thẻ Hình ảnh (Images) để lọc riêng kết quả ảnh.' },
+      { ch: 'B7', q: 'Nhận xét nào đúng về việc chọn từ khóa tìm kiếm?', opts: ['Từ khóa càng ngắn gọn, cụ thể và sát nội dung thì kết quả càng chính xác.', 'Từ khóa càng chung chung (VD chỉ gõ chữ "học") thì kết quả càng chính xác.', 'Không bao giờ được dùng dấu ngoặc kép khi tìm kiếm.', 'Mọi kết quả hiện ra đầu tiên đều chắc chắn đúng 100%.'], ans: 0, exp: 'Chọn từ khóa ngắn gọn, cụ thể giúp máy tìm kiếm lọc ra kết quả sát nhu cầu và tiết kiệm thời gian.' },
+      // B8 variants
+      { ch: 'B8', q: 'Trong địa chỉ thư điện tử "haiha17042000@gmail.com", phần tên đăng nhập là gì?', opts: ['haiha17042000', 'gmail.com', '@gmail.com', 'haiha17042000@'], ans: 0, exp: 'Phần đứng trước kí tự @ là Tên đăng nhập (haiha17042000); phần sau @ là địa chỉ máy chủ (gmail.com).' },
+      { ch: 'B8', q: 'Trong địa chỉ thư điện tử "minhanh6b@yahoo.com", phần "yahoo.com" biểu thị điều gì?', opts: ['Tên miền (địa chỉ máy chủ) của nhà cung cấp dịch vụ thư điện tử.', 'Mật khẩu đăng nhập hộp thư.', 'Họ và tên đầy đủ của người gửi.', 'Số điện thoại của người nhận.'], ans: 0, exp: 'Phần đứng sau kí tự @ là địa chỉ máy chủ / tên miền nhà cung cấp dịch vụ Email.' },
+      { ch: 'B8', q: 'Địa chỉ thư điện tử nào sau đây KHÔNG HỢP LỆ?', opts: ['lan anh6a@gmail.com', 'lananh.6a@gmail.com', 'lananh_2014@outlook.com', 'lananh6a@thcsdetham.edu.vn'], ans: 0, exp: 'lan anh6a@gmail.com chứa dấu cách trống nên không hợp lệ.' },
+      { ch: 'B8', q: 'Sau khi xem và gửi thư điện tử xong trên máy tính phòng thực hành của trường, thao tác quan trọng nhất em cần làm là gì?', opts: ['Đăng xuất (Sign out / Log out) khỏi tài khoản thư điện tử.', 'Để nguyên tài khoản đăng nhập cho bạn ca sau dùng tiếp.', 'Tắt màn hình mà không đăng xuất.', 'Ghi mật khẩu dán lên màn hình.'], ans: 0, exp: 'Luôn đăng xuất tài khoản sau khi dùng máy tính chung để tránh bị người khác xâm nhập.' },
+      { ch: 'B8', q: 'Chức năng "Chuyển tiếp (Forward)" trong thư điện tử dùng để làm gì?', opts: ['Gửi lại nội dung bức thư mình nhận được cho một hoặc nhiều người khác.', 'Xóa vĩnh viễn tài khoản thư điện tử.', 'Đổi mật khẩu đăng nhập máy tính.', 'Chặn toàn bộ kết nối Internet.'], ans: 0, exp: 'Forward dùng để chuyển tiếp bức thư đã nhận cho người khác.' },
+      // B9 variants
+      { ch: 'B9', q: 'Quy tắc "KHÔNG GẶP GỠ" trong 5 quy tắc an toàn Internet nhắc nhở em điều gì?', opts: ['Không tự ý đi gặp người chỉ quen biết qua mạng khi chưa có sự đồng ý của cha mẹ.', 'Không bao giờ gặp gỡ bạn cùng lớp ở trường.', 'Không được gặp thầy cô giáo để hỏi bài.', 'Không đi chơi cùng gia đình vào cuối tuần.'], ans: 0, exp: 'Quy tắc Không gặp gỡ cảnh báo nguy cơ bị kẻ xấu trên mạng dụ dỗ gặp mặt trực tiếp.' },
+      { ch: 'B9', q: 'Quy tắc "HÃY NÓI RA" khi sử dụng Internet có ý nghĩa gì?', opts: ['Chia sẻ ngay với cha mẹ, thầy cô khi gặp tình huống bị đe dọa, bắt nạt hoặc nghi ngờ lừa đảo.', 'Kể hết mật khẩu tài khoản của mình cho mọi người nghe.', 'Đăng mọi bí mật của bạn bè lên mạng xã hội.', 'Tranh cãi, chửi bới lại người lạ trên mạng.'], ans: 0, exp: 'Khi gặp rắc rối trên mạng, hãy nói ngay với cha mẹ hoặc thầy cô để được bảo vệ.' },
+      { ch: 'B9', q: 'Thông điệp cốt lõi khi chia sẻ thông tin trên Internet là gì?', opts: ['Dừng lại – Suy nghĩ – Kiểm tra – Chia sẻ có trách nhiệm.', 'Thấy tin sốc là chia sẻ ngay không cần đọc kỹ.', 'Chia sẻ càng nhiều tin đồn càng nổi tiếng.', 'Không cần kiểm tra nguồn tin trước khi đăng.'], ans: 0, exp: 'Thông điệp Bài 9: DỪNG LẠI – SUY NGHĨ – KIỂM TRA – CHIA SẺ CÓ TRÁCH NHIỆM.' },
+      { ch: 'B9', q: 'Tác hại nào sau đây thuộc nhóm nguy cơ "Virus và phần mềm độc hại" khi dùng Internet?', opts: ['Gây hỏng dữ liệu trên máy tính và đánh cắp thông tin, mật khẩu tài khoản.', 'Giúp máy tính chạy nhanh hơn và an toàn hơn.', 'Giúp tiết kiệm pin cho điện thoại.', 'Giúp làm bài tập Toán nhanh hơn.'], ans: 0, exp: 'Virus và phần mềm độc hại phá hoại dữ liệu hoặc đánh cắp thông tin cá nhân.' }
+    ];
+
+    const ALL_MCQ_POOL = D1_DATA.concat(EXTRA_MCQ_BANK);
+
+    // Extra True/False clusters for Exam variety
+    const EXTRA_TF_POOL = [
+      {
+        ch: 'B8', title: 'Nhận định Đúng hoặc Sai khi sử dụng dịch vụ thư điện tử (Email):',
+        stmts: [
+          { lbl: 'a)', text: 'Thư điện tử cho phép gửi cùng một nội dung đến nhiều địa chỉ người nhận cùng lúc.', ans: true, exp: 'Đúng — đây là ưu điểm lớn của Email.' },
+          { lbl: 'b)', text: 'Địa chỉ email "hoang nam@gmail.com" là địa chỉ hợp lệ.', ans: false, exp: 'Sai vì chứa dấu cách trống giữa hoang và nam.' },
+          { lbl: 'c)', text: 'Có thể gửi kèm tệp hình ảnh, tệp Word qua thư điện tử.', ans: true, exp: 'Đúng.' },
+          { lbl: 'd)', text: 'Mọi tệp đính kèm trong email gửi từ người lạ đều hoàn toàn vô hại nên có thể mở ngay.', ans: false, exp: 'Sai vì tệp đính kèm từ email lạ có thể chứa virus hoặc mã độc.' }
+        ]
+      },
+      {
+        ch: 'B8', title: 'Đánh giá các thao tác bảo mật tài khoản thư điện tử:',
+        stmts: [
+          { lbl: 'a)', text: 'Mật khẩu "TinHoc@2026#6A" mạnh hơn mật khẩu "12345678".', ans: true, exp: 'Đúng vì có đủ chữ hoa, chữ thường, số và kí tự đặc biệt.' },
+          { lbl: 'b)', text: 'Sau khi dùng Email ở phòng máy tính trường, cần bấm Đăng xuất trước khi rời máy.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Thư rác (Spam) là một ưu điểm tuyệt vời của dịch vụ thư điện tử.', ans: false, exp: 'Sai — thư rác là nhược điểm của dịch vụ thư điện tử.' },
+          { lbl: 'd)', text: 'Trong cấu trúc email, kí tự phân cách giữa tên đăng nhập và tên miền máy chủ là dấu "@".', ans: true, exp: 'Đúng.' }
+        ]
+      },
+      {
+        ch: 'B9', title: 'Tình huống thực tế về 5 quy tắc an toàn Internet:',
+        stmts: [
+          { lbl: 'a)', text: 'Một người mới quen trên mạng rủ em đi gặp riêng và dặn "đừng nói cho bố mẹ biết" — em tuyệt đối từ chối và báo ngay cho cha mẹ.', ans: true, exp: 'Đúng — áp dụng quy tắc Không gặp gỡ và Hãy nói ra.' },
+          { lbl: 'b)', text: 'Em nên cài đặt và cập nhật phần mềm diệt virus để bảo vệ máy tính.', ans: true, exp: 'Đúng.' },
+          { lbl: 'c)', text: 'Em có thể dùng một mật khẩu đơn giản như ngày sinh cho tất cả mọi tài khoản để dễ nhớ.', ans: false, exp: 'Sai vì mật khẩu ngày sinh rất yếu, dễ bị kẻ xấu dò ra.' },
+          { lbl: 'd)', text: 'Trước khi chia sẻ một bài viết tin tức lên nhóm lớp, cần kiểm tra độ tin cậy của nguồn tin.', ans: true, exp: 'Đúng — quy tắc Kiểm tra độ tin cậy.' }
+        ]
+      }
+    ];
+    const ALL_TF_POOL = D2_DATA.concat(EXTRA_TF_POOL);
+
+    // Practical / Situational Auto-graded Questions for Exam Part III
+    const SITUATION_POOL = [
+      { ch: 'B5', q: 'Điền 3 chữ cái viết tắt tiếng Anh của "Nhà cung cấp dịch vụ Internet" (VD: VNPT, Viettel...):', ans: ['isp'], exp: 'Nhà cung cấp dịch vụ Internet viết tắt là ISP (Internet Service Provider).' },
+      { ch: 'B6', q: 'Điền 3 chữ cái viết tắt tiếng Anh của "Mạng thông tin toàn cầu":', ans: ['www'], exp: 'World Wide Web viết tắt là WWW.' },
+      { ch: 'B6', q: 'Trong 4 phần mềm sau: (1) Google Chrome, (2) Microsoft Word, (3) Unikey, (4) Microsoft Edge — có bao nhiêu phần mềm là TRÌNH DUYỆT WEB? (Nhập 1 chữ số)', ans: ['2'], exp: 'Có 2 trình duyệt web là (1) Google Chrome và (4) Microsoft Edge.' },
+      { ch: 'B7', q: 'Để tìm chính xác cụm từ trên Google, ta đặt cụm từ đó trong cặp dấu nào? (Nhập 2 kí tự dấu đó hoặc gõ "ngoặc kép")', ans: ['""', 'ngoặckép', 'dấungoặckép', '"..."'], exp: 'Đặt cụm từ trong cặp dấu ngoặc kép ("...").' },
+      { ch: 'B8', q: 'Kí tự bắt buộc dùng để phân cách giữa <Tên đăng nhập> và <Tên miền nhà cung cấp> trong địa chỉ Email là kí tự nào?', ans: ['@', 'acòng'], exp: 'Kí tự phân cách chuẩn trong mọi địa chỉ Email là @.' },
+      { ch: 'B8', q: 'Cho địa chỉ email: hocsinh6a@gmail.com. Hãy nhập chính xác phần TÊN ĐĂNG NHẬP của địa chỉ này:', ans: ['hocsinh6a'], exp: 'Phần đứng trước dấu @ là tên đăng nhập: hocsinh6a.' },
+      { ch: 'B8', q: 'Trong 4 địa chỉ sau: (1) an 6a@gmail.com; (2) binh.6a@gmail.com; (3) chi#yahoo.com; (4) dung6b@outlook.com — có bao nhiêu địa chỉ HỢP LỆ? (Nhập 1 chữ số)', ans: ['2'], exp: 'Có 2 địa chỉ hợp lệ là (2) binh.6a@gmail.com và (4) dung6b@outlook.com.' },
+      { ch: 'B9', q: 'Trong các mật khẩu: (1) 12345678; (2) abcdefgh; (3) Thcs@Detham#2026; (4) 01012014 — mật khẩu số mấy là MẠNH NHẤT? (Nhập số 1, 2, 3 hoặc 4)', ans: ['3', 'thcs@detham#2026'], exp: 'Mật khẩu số 3 (Thcs@Detham#2026) mạnh nhất vì kết hợp chữ hoa, chữ thường, số và kí tự đặc biệt.' },
+      { ch: 'B9', q: 'Trong 5 quy tắc an toàn Internet (Giữ an toàn, Không gặp gỡ, Đừng chấp nhận, Kiểm tra độ tin cậy, Hãy nói ra), khi bị bắt nạt trên mạng em cần áp dụng quy tắc số 5 tên là gì?', ans: ['hãynóira', 'nóira'], exp: 'Quy tắc số 5 là "Hãy nói ra" (báo ngay với cha mẹ, thầy cô).' },
+      { ch: 'B9', q: 'Có bao nhiêu hành vi ĐÚNG trong các hành vi sau: (1) Đăng xuất khi dùng xong máy công cộng; (2) Hỏi ý kiến bạn trước khi đăng ảnh chung; (3) Nhấp link trúng thưởng 50 triệu; (4) Dùng phần mềm diệt virus? (Nhập 1 chữ số)', ans: ['3'], exp: 'Có 3 hành vi đúng là (1), (2), (4). Hành vi (3) rất nguy hiểm vì dễ bị lừa đảo.' }
+    ];
+
+    // Mini Quiz in Tab 1
+    let currentMini = [];
+    let miniAnswers = {};
+    function shuffleMCQ(item) {
+      const correctText = item.opts[item.ans];
+      const mixed = shuffle(item.opts);
+      return { ...item, opts: mixed, ans: mixed.indexOf(correctText) };
+    }
+    function generateMiniQuiz() {
+      currentMini = shuffle(ALL_MCQ_POOL).slice(0, 8).map(shuffleMCQ);
+      miniAnswers = {};
+      document.getElementById('miniquiz-score').textContent = '';
+      document.getElementById('miniquiz-container').innerHTML = currentMini.map((item, idx) => `
+        <div class="q-card" id="mq-card-${idx}">
+          <div class="q-title"><span class="q-num">Câu ${idx + 1}</span> ${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((o, oi) => `
+              <button class="opt-btn" id="mq-${idx}-${oi}" onclick="selectMini(${idx}, ${oi})">
+                <span class="opt-letter">${'ABCD'[oi]}</span><span>${o}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="explain-box" id="mq-exp-${idx}">💡 ${item.exp}</div>
+        </div>
+      `).join('');
+    }
+    function selectMini(qi, oi) {
+      miniAnswers[qi] = oi;
+      for (let i = 0; i < 4; i++) document.getElementById(`mq-${qi}-${i}`).classList.toggle('selected', i === oi);
+    }
+    function gradeMiniQuiz() {
+      let right = 0;
+      currentMini.forEach((item, idx) => {
+        const chosen = miniAnswers[idx];
+        const card = document.getElementById(`mq-card-${idx}`);
+        card.classList.remove('correct', 'wrong');
+        for (let i = 0; i < 4; i++) {
+          const b = document.getElementById(`mq-${idx}-${i}`);
+          b.classList.remove('is-correct', 'is-wrong');
+          if (i === item.ans) b.classList.add('is-correct');
+          else if (i === chosen && chosen !== item.ans) b.classList.add('is-wrong');
+        }
+        if (chosen === item.ans) { right++; card.classList.add('correct'); }
+        else card.classList.add('wrong');
+        document.getElementById(`mq-exp-${idx}`).classList.add('show');
+      });
+      document.getElementById('miniquiz-score').innerHTML = `Kết quả: <span style="color:${right >= 6 ? 'var(--success)' : 'var(--danger)'}">${right}/8 câu đúng</span>`;
+    }
+
+    // ==================== TAB 3: EXAM ENGINE ====================
+    const LESSON_NAMES = {
+      B5: 'Bài 5: Mạng Internet',
+      B6: 'Bài 6: Mạng thông tin toàn cầu (WWW)',
+      B7: 'Bài 7: Tìm kiếm thông tin',
+      B8: 'Bài 8: Thư điện tử (Email)',
+      B9: 'Bài 9: An toàn thông tin trên Internet'
+    };
+
+    let activeExam = null;
+    let examTimerId = null;
+
+    function pickFrom(pool, count, filterFn = null) {
+      const src = filterFn ? pool.filter(filterFn) : pool;
+      return shuffle(src).slice(0, Math.min(count, src.length));
+    }
+    function normalizeText(v) {
+      return String(v || '').trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    function startExam(mode) {
+      const code = `TIN6-${new Date().getFullYear()}-${randInt(100, 999)}`;
+      let questions = [];
+      let durationMin = 45;
+      let modeTitle = 'ĐỀ THI THỬ CHUẨN CUỐI HK1 TIN HỌC 6 (45 PHÚT)';
+
+      if (mode === 'standard') {
+        // 12 MCQ (3.0đ = 0.25/câu): balanced across B5(2), B6(2), B7(2), B8(3), B9(3)
+        const mcqs = [
+          ...pickFrom(ALL_MCQ_POOL, 2, x => x.ch === 'B5'),
+          ...pickFrom(ALL_MCQ_POOL, 2, x => x.ch === 'B6'),
+          ...pickFrom(ALL_MCQ_POOL, 2, x => x.ch === 'B7'),
+          ...pickFrom(ALL_MCQ_POOL, 3, x => x.ch === 'B8'),
+          ...pickFrom(ALL_MCQ_POOL, 3, x => x.ch === 'B9')
+        ].map(shuffleMCQ);
+        shuffle(mcqs).forEach(q => questions.push({ kind: 'mcq', pts: 0.25, ...q }));
+
+        // 3 TF (3.0đ = 1.0/câu): 1 from B5/B6, 1 from B7/B8, 1 from B9
+        const tfs = [
+          ...pickFrom(ALL_TF_POOL, 1, x => x.ch === 'B5' || x.ch === 'B6'),
+          ...pickFrom(ALL_TF_POOL, 1, x => x.ch === 'B7' || x.ch === 'B8'),
+          ...pickFrom(ALL_TF_POOL, 1, x => x.ch === 'B9')
+        ];
+        tfs.forEach(tf => questions.push({ kind: 'tf', pts: 1.0, ...tf }));
+
+        // 4 Situational / Short (4.0đ = 1.0/câu)
+        pickFrom(SITUATION_POOL, 4).forEach(s => questions.push({ kind: 'short', pts: 1.0, ...s }));
+      } else if (mode === 'fast') {
+        durationMin = 20;
+        modeTitle = 'ĐỀ LUYỆN TỐC ĐỘ TIN HỌC 6 (20 PHÚT)';
+        pickFrom(ALL_MCQ_POOL, 15).map(shuffleMCQ).forEach(q => questions.push({ kind: 'mcq', pts: 0.4, ...q }));
+        pickFrom(ALL_TF_POOL, 1).forEach(tf => questions.push({ kind: 'tf', pts: 2.0, ...tf }));
+        pickFrom(SITUATION_POOL, 2).forEach(s => questions.push({ kind: 'short', pts: 1.0, ...s }));
+      } else {
+        durationMin = 25;
+        modeTitle = 'CHUYÊN SÂU BÀI 8 & BÀI 9 – EMAIL & AN TOÀN MẠNG (25 PHÚT)';
+        pickFrom(ALL_MCQ_POOL, 12, x => x.ch === 'B8' || x.ch === 'B9').map(shuffleMCQ).forEach(q => questions.push({ kind: 'mcq', pts: 0.25, ...q }));
+        pickFrom(ALL_TF_POOL, 3, x => x.ch === 'B8' || x.ch === 'B9').forEach(tf => questions.push({ kind: 'tf', pts: 1.0, ...tf }));
+        pickFrom(SITUATION_POOL, 4, x => x.ch === 'B8' || x.ch === 'B9').forEach(s => questions.push({ kind: 'short', pts: 1.0, ...s }));
+      }
+
+      activeExam = {
+        mode, modeTitle, code, questions,
+        answers: {},
+        submitted: false,
+        secondsLeft: durationMin * 60,
+        totalSeconds: durationMin * 60
+      };
+
+      document.getElementById('exam-lobby').style.display = 'none';
+      document.getElementById('exam-workspace').style.display = 'block';
+      document.getElementById('exam-result-panel').style.display = 'none';
+      document.getElementById('exam-bottom-actions').style.display = 'block';
+      document.getElementById('btn-submit-exam').style.display = 'inline-flex';
+      document.getElementById('exam-meta-label').textContent = modeTitle;
+      document.getElementById('exam-code-label').textContent = `Mã đề: ${code}`;
+
+      renderExamPaper();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderExamPaper() {
+      const qs = activeExam.questions;
+      document.getElementById('exam-palette').innerHTML = qs.map((_, i) => `<button class="pal-dot" id="pal-${i}" onclick="scrollToQ(${i})">${i + 1}</button>`).join('');
+
+      let html = '';
+      let lastKind = '';
+      const labels = {
+        mcq: 'PHẦN I. Trắc nghiệm nhiều lựa chọn',
+        tf: 'PHẦN II. Trắc nghiệm Đúng – Sai',
+        short: 'PHẦN III. Vận dụng thực tế & Điền đáp án ngắn'
+      };
+
+      qs.forEach((q, idx) => {
+        if (q.kind !== lastKind) {
+          html += `<h3 style="margin:18px 0 10px; font-size:16px; color:var(--primary-dark);">${labels[q.kind]}</h3>`;
+          lastKind = q.kind;
+        }
+        if (q.kind === 'mcq') {
+          html += `
+            <div class="q-card" id="ex-q-${idx}">
+              <div class="q-head">
+                <div class="q-title"><span class="q-num">Câu ${idx + 1} (${q.pts}đ)</span> ${q.q}</div>
+                <span class="badge badge-blue">${q.ch.replace('B','Bài ')}</span>
+              </div>
+              <div class="options-grid">
+                ${q.opts.map((o, oi) => `
+                  <button class="opt-btn" id="ex-${idx}-${oi}" onclick="ansExamMCQ(${idx}, ${oi})">
+                    <span class="opt-letter">${'ABCD'[oi]}</span><span>${o}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="explain-box" id="ex-exp-${idx}"><strong>Đáp án ${'ABCD'[q.ans]}:</strong> ${q.exp}</div>
+            </div>
+          `;
+        } else if (q.kind === 'tf') {
+          html += `
+            <div class="q-card" id="ex-q-${idx}">
+              <div class="q-head">
+                <div class="q-title"><span class="q-num">Câu ${idx + 1} (${q.pts}đ)</span> ${q.title}</div>
+                <span class="badge badge-teal">${q.ch.replace('B','Bài ')}</span>
+              </div>
+              <table class="tf-table">
+                <thead><tr><th>Khẳng định</th><th class="center">Đúng</th><th class="center">Sai</th></tr></thead>
+                <tbody>
+                  ${q.stmts.map((s, si) => `
+                    <tr>
+                      <td><b>${s.lbl}</b> ${s.text}<div class="explain-box" id="ex-tf-exp-${idx}-${si}">${s.exp}</div></td>
+                      <td class="center"><button class="tf-choice" id="ex-tf-${idx}-${si}-T" onclick="ansExamTF(${idx},${si},true)">Đúng</button></td>
+                      <td class="center"><button class="tf-choice" id="ex-tf-${idx}-${si}-F" onclick="ansExamTF(${idx},${si},false)">Sai</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="q-card" id="ex-q-${idx}">
+              <div class="q-head">
+                <div class="q-title"><span class="q-num">Câu ${idx + 1} (${q.pts}đ)</span> ${q.q}</div>
+                <span class="badge badge-amber">${q.ch.replace('B','Bài ')}</span>
+              </div>
+              <div class="ans-row">
+                <input class="ans-input" id="ex-in-${idx}" placeholder="Nhập câu trả lời..." oninput="ansExamInput(${idx}, this.value)" />
+                <span id="ex-msg-${idx}" style="font-weight:700; font-size:13.5px;"></span>
+              </div>
+              <div class="explain-box" id="ex-exp-${idx}"><strong>Đáp án chuẩn: ${q.ans[0]}</strong><br/>${q.exp}</div>
+            </div>
+          `;
+        }
+      });
+      document.getElementById('exam-questions-container').innerHTML = html;
+    }
+
+    function scrollToQ(idx) {
+      const el = document.getElementById(`ex-q-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function ansExamMCQ(qi, oi) {
+      if (activeExam.submitted) return;
+      activeExam.answers[qi] = oi;
+      for (let i = 0; i < 4; i++) document.getElementById(`ex-${qi}-${i}`).classList.toggle('selected', i === oi);
+      document.getElementById(`pal-${qi}`).classList.add('done');
+    }
+    function ansExamTF(qi, si, val) {
+      if (activeExam.submitted) return;
+      if (!activeExam.answers[qi]) activeExam.answers[qi] = {};
+      activeExam.answers[qi][si] = val;
+      document.getElementById(`ex-tf-${qi}-${si}-T`).classList.toggle('selected', val === true);
+      document.getElementById(`ex-tf-${qi}-${si}-F`).classList.toggle('selected', val === false);
+      if (Object.keys(activeExam.answers[qi]).length === 4) document.getElementById(`pal-${qi}`).classList.add('done');
+    }
+    function ansExamInput(qi, val) {
+      if (activeExam.submitted) return;
+      activeExam.answers[qi] = val;
+      document.getElementById(`pal-${qi}`).classList.toggle('done', val.trim().length > 0);
+    }
+
+    function startTimer() {
+      clearInterval(examTimerId);
+      updateTimerDisplay();
+      examTimerId = setInterval(() => {
+        if (!activeExam || activeExam.submitted) { clearInterval(examTimerId); return; }
+        activeExam.secondsLeft--;
+        updateTimerDisplay();
+        if (activeExam.secondsLeft <= 0) { clearInterval(examTimerId); submitExam(true); }
+      }, 1000);
+    }
+    function updateTimerDisplay() {
+      const s = Math.max(0, activeExam.secondsLeft);
+      const m = Math.floor(s / 60), rem = s % 60;
+      const el = document.getElementById('exam-timer');
+      el.textContent = `${String(m).padStart(2,'0')}:${String(rem).padStart(2,'0')}`;
+      el.classList.toggle('urgent', s <= 180);
+    }
+
+    function submitExam(auto = false) {
+      if (!activeExam || activeExam.submitted) return;
+      if (!auto) {
+        const answered = activeExam.questions.filter((_, i) => activeExam.answers[i] !== undefined && activeExam.answers[i] !== '').length;
+        if (answered < activeExam.questions.length) {
+          if (!confirm(`Em mới làm ${answered}/${activeExam.questions.length} câu. Em chắc chắn muốn nộp bài?`)) return;
+        }
+      }
+
+      activeExam.submitted = true;
+      clearInterval(examTimerId);
+
+      let totalScore = 0, maxScore = 0;
+      const chStats = { B5: { got: 0, max: 0 }, B6: { got: 0, max: 0 }, B7: { got: 0, max: 0 }, B8: { got: 0, max: 0 }, B9: { got: 0, max: 0 } };
+
+      activeExam.questions.forEach((q, idx) => {
+        maxScore += q.pts;
+        chStats[q.ch].max += q.pts;
+        const card = document.getElementById(`ex-q-${idx}`);
+        const pal = document.getElementById(`pal-${idx}`);
+        let earned = 0;
+
+        if (q.kind === 'mcq') {
+          const chosen = activeExam.answers[idx];
+          for (let i = 0; i < 4; i++) {
+            const b = document.getElementById(`ex-${idx}-${i}`);
+            if (i === q.ans) b.classList.add('is-correct');
+            else if (i === chosen && chosen !== q.ans) b.classList.add('is-wrong');
+          }
+          if (chosen === q.ans) earned = q.pts;
+          document.getElementById(`ex-exp-${idx}`).classList.add('show');
+        } else if (q.kind === 'tf') {
+          const ansObj = activeExam.answers[idx] || {};
+          let rightSub = 0;
+          q.stmts.forEach((s, si) => {
+            const v = ansObj[si];
+            const bT = document.getElementById(`ex-tf-${idx}-${si}-T`);
+            const bF = document.getElementById(`ex-tf-${idx}-${si}-F`);
+            (s.ans ? bT : bF).classList.add('is-correct');
+            if (v === s.ans) rightSub++;
+            else if (v !== undefined) (v ? bT : bF).classList.add('is-wrong');
+            document.getElementById(`ex-tf-exp-${idx}-${si}`).classList.add('show');
+          });
+          earned = (rightSub / 4) * q.pts;
+        } else {
+          const val = normalizeText(activeExam.answers[idx]);
+          const inp = document.getElementById(`ex-in-${idx}`);
+          if (inp) inp.disabled = true;
+          const msg = document.getElementById(`ex-msg-${idx}`);
+          if (q.ans.includes(val)) {
+            earned = q.pts;
+            msg.innerHTML = `<span style="color:var(--success)">✓ +${q.pts}đ</span>`;
+          } else {
+            msg.innerHTML = `<span style="color:var(--danger)">✗ 0đ (Đáp án: ${q.ans[0]})</span>`;
+          }
+          document.getElementById(`ex-exp-${idx}`).classList.add('show');
+        }
+
+        totalScore += earned;
+        chStats[q.ch].got += earned;
+        const full = earned >= q.pts - 1e-6;
+        card.classList.add(full ? 'correct' : 'wrong');
+        pal.classList.remove('done');
+        pal.classList.add(full ? 'res-ok' : 'res-bad');
+      });
+
+      const finalScore = Math.round((totalScore / maxScore) * 1000) / 100;
+      const usedSec = activeExam.totalSeconds - Math.max(0, activeExam.secondsLeft);
+      const timeUsedStr = `${Math.floor(usedSec/60)}p ${usedSec%60}s`;
+
+      appState.examHistory.unshift({
+        date: new Date().toLocaleString('vi-VN'),
+        code: activeExam.code,
+        mode: activeExam.modeTitle,
+        score: finalScore,
+        timeUsed: timeUsedStr
+      });
+      if (appState.examHistory.length > 30) appState.examHistory.pop();
+      saveState();
+
+      const rank = finalScore >= 9 ? 'Xuất sắc! Em đã nắm rất vững kiến thức Tin học 6.' :
+                   finalScore >= 8 ? 'Giỏi! Rà lại thêm vài câu sai để đạt trọn điểm 10.' :
+                   finalScore >= 6.5 ? 'Khá! Hãy xem biểu đồ bên dưới để ôn kỹ bài còn yếu.' :
+                   'Cần xem lại Infographic Lý thuyết và luyện thêm đề mới!';
+
+      const barsHtml = Object.keys(chStats).filter(k => chStats[k].max > 0).map(k => {
+        const pct = Math.round((chStats[k].got / chStats[k].max) * 100);
+        const color = pct >= 80 ? 'var(--success)' : (pct >= 50 ? 'var(--warning)' : 'var(--danger)');
+        return `
+          <div class="bar-row">
+            <div class="bar-label"><span>${LESSON_NAMES[k]}</span><span>${pct}% (${chStats[k].got.toFixed(2)}/${chStats[k].max.toFixed(2)}đ)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      const resPanel = document.getElementById('exam-result-panel');
+      resPanel.style.display = 'block';
+      resPanel.innerHTML = `
+        <div class="score-banner">
+          <div>
+            <div style="font-size:13px; opacity:0.88;">KẾT QUẢ BÀI THI • ${activeExam.code}</div>
+            <div class="big-score">${finalScore.toFixed(2)} <span style="font-size:20px; font-weight:600;">/ 10</span></div>
+            <div style="margin-top:6px; font-size:14px;">Thời gian làm bài: <b>${timeUsedStr}</b></div>
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:16px; margin-bottom:10px;">${rank}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-success" onclick="startExam('${activeExam.mode}')">↻ Tạo ngay 1 đề mới khác</button>
+              <button class="btn btn-outline" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" onclick="exitExam()">Về màn hình chọn đề</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px; margin-bottom:12px;">Phân tích độ nắm chắc theo từng Bài học</h3>
+          ${barsHtml}
+        </div>
+      `;
+
+      document.getElementById('btn-submit-exam').style.display = 'none';
+      document.getElementById('exam-bottom-actions').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitExam() {
+      if (activeExam && !activeExam.submitted) {
+        if (!confirm('Em đang làm dở đề thi. Thoát sẽ không lưu kết quả này. Tiếp tục?')) return;
+      }
+      clearInterval(examTimerId);
+      activeExam = null;
+      document.getElementById('exam-workspace').style.display = 'none';
+      document.getElementById('exam-lobby').style.display = 'block';
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const wrap = document.getElementById('exam-history-wrap');
+      if (!appState.examHistory.length) {
+        wrap.innerHTML = '<p style="font-size:14px; color:var(--text-muted);">Chưa có bài thi thử nào. Hãy chọn một chế độ phía trên để bắt đầu luyện!</p>';
+        return;
+      }
+      const avg = (appState.examHistory.reduce((s, x) => s + x.score, 0) / appState.examHistory.length).toFixed(2);
+      wrap.innerHTML = `
+        <p style="font-size:13.5px; margin-bottom:10px;">Tổng số đề đã luyện: <b>${appState.examHistory.length}</b> • Điểm trung bình: <b style="color:var(--primary-dark);">${avg}</b></p>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead><tr><th>Thời gian</th><th>Mã đề</th><th>Chế độ</th><th>Thời lượng</th><th>Điểm</th></tr></thead>
+            <tbody>
+              ${appState.examHistory.map(h => `
+                <tr>
+                  <td>${h.date}</td>
+                  <td><b>${h.code}</b></td>
+                  <td>${h.mode}</td>
+                  <td>${h.timeUsed}</td>
+                  <td><span class="badge ${h.score >= 8 ? 'badge-green' : (h.score >= 6.5 ? 'badge-amber' : 'badge-red')}">${h.score.toFixed(2)} đ</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    function clearHistory() {
+      if (!appState.examHistory.length) return;
+      if (confirm('Xóa toàn bộ lịch sử thi thử đã lưu trên thiết bị này?')) {
+        appState.examHistory = [];
+        saveState();
+        renderHistory();
+      }
+    }
+
+    // ==================== INIT ====================
+    checkEmailTool();
+    checkPwdTool();
+    renderCard();
+    generateMiniQuiz();
+    renderD1('all');
+    renderD2('all');
+    loadSearchTask(0);
+    renderHistory();
+    updateHeaderStats();
+  </script>
+</body>
+</html>
